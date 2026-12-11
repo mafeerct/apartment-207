@@ -1,0 +1,71 @@
+{
+  "frameWidth": 228,
+  "frameHeight": 176,
+  "poses": {
+    "walk": {
+      "file": "walk.png",
+      "frames": 8,
+      "fps": 10
+    },
+    "sit": {
+      "file": "sit.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "sitFront": {
+      "file": "sitFront.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "back": {
+      "file": "back.png",
+      "frames": 1,
+      "fps": 10
+    },
+    "sleep": {
+      "file": "sleep.png",
+      "frames": 1,
+      "fps": 10
+    },
+    "stretch": {
+      "file": "stretch.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "lie": {
+      "file": "lie.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "stand": {
+      "file": "stand.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "standFront": {
+      "file": "standFront.png",
+      "frames": 1,
+      "fps": 5
+    },
+    "dance": {
+      "file": "dance.png",
+      "frames": 4,
+      "fps": 6
+    },
+    "danceStand": {
+      "file": "danceStand.png",
+      "frames": 4,
+      "fps": 8
+    },
+    "danceStep": {
+      "file": "danceStep.png",
+      "frames": 8,
+      "fps": 8
+    },
+    "backWalk": {
+      "file": "backWalk.png",
+      "frames": 4,
+      "fps": 6
+    }
+  }
+}
