@@ -1,13 +1,22 @@
 # Apartment 207 🎄🐈
 
-**A tiny pixel-art Christmas home for two people who are far apart.**
+**For my long-distance girliesssss!**
 
-A little ginger cat walks down an old apartment hallway to door 207. You knock, the door swings open, and
-inside is *your* living room: the tree you chose (classic, golden, snowy, handmade or dark) with your two letters to Santa, a crackling fire, snow falling
-outside the window, and presents under the tree that only open on Christmas morning.
+This is my second Christmas without my boyfriend, about 9,500 km apart, so we're trying to keep these
+little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
 
-I made it for my boyfriend, because we're spending Christmas in two different countries.
-Ours is apartment 222. This one, apartment 207, is for you: free, private, and yours.
+Basically you each get a key to the same tiny place, a ginger cat walks you down the hallway, you knock,
+and you're in your living room: the tree, the fire, snow outside, your letters to Santa hanging on the
+branches. There's a board for you to leave each other post-its, you can make a playlist on Spotify, add
+songs to it and listen from your record player, and put a real present under the tree (a link, a photo,
+a little note). You can both see the presents sitting there with your names on them, but nobody can open
+anything until midnight on Christmas. Then you open them together, wherever you both are!
+
+This is a first version, it's a little test for this Christmas. After the holidays the apartment might
+grow, we'll see 🙂‍↔️
+
+If you make one, I'd love to see it. Send me all your feedback on Instagram:
+[@mafeerct](https://instagram.com/mafeerct) and I hope it helps, or at least makes you smile.
 
 **→ [Try the demo](https://apartment-207.vercel.app)** · **→ [Make your own](SETUP.md)** (about 30 minutes, no coding) · [En español](SETUP.es.md)
 
@@ -34,7 +43,7 @@ Ours is apartment 222. This one, apartment 207, is for you: free, private, and y
 ## Private by design
 
 - Only your two accounts can get in. Sign-ups are closed; you create both accounts yourselves.
-- Every rule lives in the database (Postgres row-level security), with **79 automated checks**
+- Every rule lives in the database (Postgres row-level security), with **93 automated checks**
   (`npm run test:security`) that try to break them: strangers, peeking at presents early, editing the other's letter…
 - Photos live in private storage and are only shown through links that expire after an hour.
 - The site asks search engines not to index it.
@@ -51,7 +60,7 @@ Spotify Web Playback SDK, and all sounds synthesised in the browser with Web Aud
 npm install
 npm run dev            # http://127.0.0.1:5173, runs as a preview until Supabase is configured
 npm run build          # type-check + production build
-npm run test:security  # the 79 database permission checks (in-memory Postgres)
+npm run test:security  # the 93 database permission checks (in-memory Postgres)
 ```
 
 Configuration is all in environment variables: see [`.env.example`](.env.example).
