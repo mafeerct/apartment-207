@@ -11,7 +11,7 @@ free accounts so only you two have the key. not even me can get in.
 
 <img src="docs/apartment.gif" alt="the pixel living room: a christmas tree with letters hanging on it, snow falling outside the window, a fire, and a ginger cat sitting by the presents" width="360" />
 
-This is my second Christmas without my boyfriend, about 9,500 km apart, so we're trying to keep these
+This is my second Christmas without my boyfriend, about 9,500 km apart and we're trying to keep these
 little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
 
 Basically you each get a key to the same tiny place, a ginger cat walks you down the hallway, you knock,
@@ -25,9 +25,9 @@ This is a first version, it's a little test for this Christmas. After the holida
 grow, we'll see 🙂‍↔️
 
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
-[@mafeerct](https://instagram.com/mafeerct) and I hope it helps, or at least makes you smile.
+[@maferyaps](https://instagram.com/maferyaps) and I hope it helps, or at least makes you smile.
 
-## Make your own (about 15–20 minutes, no coding, free)
+## Make your own (about 15–20 minutes, no coding required)
 
 1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
    It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
