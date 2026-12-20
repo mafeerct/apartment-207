@@ -2,7 +2,7 @@
 
 **for my long-distance girliesssss!**
 
-This is my second Christmas without my boyfriend, about 9,500 km apart, so we're trying to keep these
+This is my second Christmas without my boyfriend, about 9,500 km apart and we're trying to keep these
 little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
 
 Basically you each get a key to the same tiny place, a ginger cat walks you down the hallway, you knock,
@@ -16,7 +16,7 @@ This is a first version, it's a little test for this Christmas. After the holida
 grow, we'll see 🙂‍↔️
 
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
-[@mafeerct](https://instagram.com/mafeerct) and I hope it helps, or at least makes you smile.
+[@maferyaps](https://instagram.com/maferyaps) and I hope it helps, or at least makes you smile.
 
 **→ [Try the demo](https://apartment-207.vercel.app)**
 
