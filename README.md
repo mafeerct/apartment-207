@@ -1,6 +1,15 @@
 # Apartment 207 🌟🎄
 
-**for my long-distance girliesssss!**
+**for my vibe coding girls in a long-distance relationship 🗝️**
+
+a tiny pixel christmas apartment for you and your person. free template, ~15–20 min setup, runs on your own
+free accounts so only you two have the key. not even me can get in.
+
+**→ [try the demo](https://apartment-207.vercel.app)** · **[step-by-step setup](https://apartment-207.vercel.app/setup)**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
+
+<img src="docs/apartment.gif" alt="the pixel living room: a christmas tree with letters hanging on it, snow falling outside the window, a fire, and a ginger cat sitting by the presents" width="360" />
 
 This is my second Christmas without my boyfriend, about 9,500 km apart, so we're trying to keep these
 little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
@@ -18,9 +27,7 @@ grow, we'll see 🙂‍↔️
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
 [@mafeerct](https://instagram.com/mafeerct) and I hope it helps, or at least makes you smile.
 
-**→ [Try the demo](https://apartment-207.vercel.app)**
-
-## Make your own (about 15 minutes, no coding, free)
+## Make your own (about 15–20 minutes, no coding, free)
 
 1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
    It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
@@ -38,8 +45,6 @@ If you make one, I'd love to see it. Send me all your feedback on Instagram:
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase **publishable** key (starts with `sb_publishable_`). Never the secret one |
 
 Prefer a written guide? [English](SETUP.md) · [En español](SETUP.es.md)
-
-<!-- screenshot / gif here -->
 
 ## What's inside
 

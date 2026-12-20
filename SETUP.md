@@ -2,7 +2,7 @@
 
 > **Easiest way:** the [guided setup page](https://apartment-207.vercel.app/setup) does most of this for you (it writes the SQL with your names and timezone, links straight to each screen, and has a one-click **Deploy** button). This page is the same thing in writing.
 
-About **30 minutes**, no coding. Everything is **free**. You only need a computer and an email address.
+About **15–20 minutes** with the [setup page](https://apartment-207.vercel.app/setup), or about **30 minutes** following this page by hand. No coding. Everything is **free**. You only need a computer and an email address.
 One of you does the setup; the other just gets a link and a password at the end.
 
 You'll use three free services:
@@ -24,9 +24,10 @@ You'll use three free services:
 
 **Create the project**
 1. Go to <https://supabase.com> → **Start your project** → sign up (the "Continue with GitHub" button is easiest).
-2. Click **New project**. Name it (e.g. `our-apartment`), choose a strong database password
-   (save it in your password manager), pick the region closest to you two, keep the **Free** plan.
-3. Wait about 2 minutes while it's created.
+2. If it asks you to create an **organization** first, give it any name and choose the **Free** plan.
+3. Click **New project** (or open <https://supabase.com/dashboard/new/_>). Name it (e.g. `our-apartment`), click
+   **Generate a password** (you won't need it again), keep the region it suggests and leave the other boxes as they are.
+4. Wait about 2 minutes while it's created.
 
 **Create the tables and the security rules**
 1. In your copy on GitHub, open the folder **supabase** → file **setup.sql** → click the **Copy raw file** button (two squares icon).
@@ -61,7 +62,7 @@ select id, 'two', 'SECOND NAME' from auth.users where email = 'second.person@exa
 
 **Keep "who's home" private**
 1. Left sidebar → **Realtime** → **Settings**.
-2. Turn **off** "Allow public access" and save.
+2. Turn **off** "Allow public access to channels" and click **Save changes** at the bottom.
 
 **Copy your two keys**
 Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy into your note:
@@ -73,7 +74,9 @@ Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy in
 ## 3. Put it online (5 min)
 
 1. Go to <https://vercel.com> → **Sign Up** → **Continue with GitHub** (the free **Hobby** plan).
-2. Click **Add New…** → **Project**, find your repository (`our-apartment`) and click **Import**.
+   If Vercel asks you to confirm it's you with a 6-digit code sent to your email, or suggests turning on
+   two-step login, that's normal: type the code (or choose "remind me later") and carry on.
+2. Click **Add New…** → **Project**. If you're in more than one team, pick your **personal** one (it says **Hobby**), not a work team. Find your repository (`our-apartment`) and click **Import**.
 3. Open **Environment Variables** and add these, one by one (Key on the left, Value on the right):
 
 | Key | Value |

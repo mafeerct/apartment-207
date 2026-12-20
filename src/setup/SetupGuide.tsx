@@ -90,7 +90,7 @@ export default function SetupGuide() {
             <p className="setup-kicker">Apartment 207</p>
             <h1>Make your own apartment</h1>
             <p className="setup-lede">
-              About 15 minutes · free · no coding. One of you does this; the other just gets a link and a password at the end.
+              About 15–20 minutes · free · no coding. One of you does this; the other just gets a link and a password at the end.
             </p>
           </div>
         </header>
@@ -125,17 +125,18 @@ export default function SetupGuide() {
           {sameEmail && <p className="setup-warn">The two emails are the same: each of you needs your own.</p>}
         </section>
 
-        <Step n={1} id="project" title="Create your private database" time="3 min">
+        <Step n={1} id="project" title="Create your private database" time="5 min">
           <p>
-            Sign up at Supabase (the <b>Continue with GitHub</b> button is easiest), then create a project: any name, a strong
-            database password (save it in your password manager), the region closest to you two, the <b>Free</b> plan.
+            Sign up at Supabase (the <b>Continue with GitHub</b> button is easiest). If it asks you to create an{' '}
+            <b>organization</b> first, give it any name and pick the <b>Free</b> plan. If it asks which organization, pick yours.
+            Then fill in the project: any name, click <b>Generate a password</b> (you won’t need it again), keep the region it
+            suggests, leave the other boxes as they are, and click <b>Create new project</b>.
           </p>
-          <Go href="https://supabase.com/dashboard/new">Open “New project” in Supabase</Go>
-          <Mock url="supabase.com/dashboard/new" title="Create a new project">
+          <Go href="https://supabase.com/dashboard/new/_">Open “New project” in Supabase</Go>
+          <Mock url="supabase.com/dashboard/new/…" title="Create a new project">
             <MockRow label="Project name" value="our-apartment" />
-            <MockRow label="Database password" value="••••••••••••" />
-            <MockRow label="Region" value="closest to you" />
-            <MockRow label="Plan" value="Free" />
+            <MockRow label="Database password" value="Generate a password" />
+            <MockRow label="Region" value="the one it suggests" />
             <MockButton>Create new project</MockButton>
           </Mock>
           <p className="setup-note">It takes about 2 minutes to get ready. Keep this page open.</p>
@@ -157,8 +158,8 @@ export default function SetupGuide() {
 
         <Step n={3} id="door" title="Close the door to strangers" time="1 min">
           <p>
-            Turn <b>off</b> “Allow new users to sign up” and save. Then in Realtime settings, turn <b>off</b> “Allow public access” and
-            save. Now only the two accounts you create can come in.
+            Turn <b>off</b> “Allow new users to sign up” and save. Then in Realtime settings, turn <b>off</b> “Allow public access to channels”
+            and click <b>Save changes</b> at the bottom. Now only the two accounts you create can come in.
           </p>
           <div className="setup-gos">
             <Go href={`${SB}/auth/providers`}>Open sign-in settings</Go>
@@ -166,6 +167,10 @@ export default function SetupGuide() {
           </div>
           <Mock url="supabase.com/dashboard/project/…/auth/providers" title="Sign In / Providers">
             <MockToggle label="Allow new users to sign up" />
+            <MockButton>Save changes</MockButton>
+          </Mock>
+          <Mock url="supabase.com/dashboard/project/…/realtime/settings" title="Realtime Settings">
+            <MockToggle label="Allow public access to channels" />
             <MockButton>Save changes</MockButton>
           </Mock>
         </Step>
@@ -225,6 +230,11 @@ export default function SetupGuide() {
           <p>
             Click the button. Vercel makes your own copy of the code on GitHub (if you don’t have a GitHub account, it asks you to make
             one, free) and asks for 5 values. Copy them from here, then click <b>Deploy</b>.
+          </p>
+          <p className="setup-note">
+            Under <b>Vercel Team</b>, pick your <b>personal</b> account (it says <b>Hobby</b>, free), not a work team.
+            Vercel may also ask you to confirm it’s you with a 6-digit code sent to your email, or suggest turning on
+            two-step login: both are normal. Type the code (or choose “remind me later”) and carry on.
           </p>
           <a className="setup-deploy" href={DEPLOY_URL} target="_blank" rel="noreferrer">
             <img src="https://vercel.com/button" alt="Deploy with Vercel" height={32} />

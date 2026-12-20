@@ -2,7 +2,7 @@
 
 > **La forma más fácil:** la [página de setup guiada](https://apartment-207.vercel.app/setup) hace casi todo por ti (escribe el SQL con sus nombres y su zona horaria, tiene enlaces directos a cada pantalla y un botón **Deploy** de un clic). Esta página es lo mismo, por escrito.
 
-Unos **30 minutos**, sin programar. Todo es **gratis**. Solo necesitas una computadora y un email.
+Unos **15–20 minutos** con la [página de setup](https://apartment-207.vercel.app/setup), o unos **30 minutos** siguiendo esta página a mano. Sin programar. Todo es **gratis**. Solo necesitas una computadora y un email.
 Una persona hace la configuración; la otra solo recibe un link y una contraseña al final.
 
 Vas a usar tres servicios gratuitos:
@@ -24,9 +24,10 @@ Vas a usar tres servicios gratuitos:
 
 **Crea el proyecto**
 1. Entra a <https://supabase.com> → **Start your project** → regístrate (lo más fácil es "Continue with GitHub").
-2. Da clic en **New project**. Ponle nombre (por ejemplo `nuestro-depa`), elige una contraseña fuerte para la base
-   de datos (guárdala en tu gestor de contraseñas), la región más cercana a ustedes y deja el plan **Free**.
-3. Espera unos 2 minutos.
+2. Si te pide crear una **organization** primero, ponle cualquier nombre y elige el plan **Free**.
+3. Da clic en **New project** (o abre <https://supabase.com/dashboard/new/_>). Ponle nombre (por ejemplo `nuestro-depa`),
+   da clic en **Generate a password** (no la vas a necesitar después), deja la región que sugiere y lo demás como está.
+4. Espera unos 2 minutos.
 
 **Crea las tablas y las reglas de seguridad**
 1. En tu copia de GitHub, abre la carpeta **supabase** → archivo **setup.sql** → botón **Copy raw file** (el ícono de dos cuadritos).
@@ -61,7 +62,7 @@ select id, 'two', 'SEGUNDO NOMBRE' from auth.users where email = 'segunda.person
 
 **Que "quién está en casa" sea privado**
 1. Barra izquierda → **Realtime** → **Settings**.
-2. **Apaga** "Allow public access" y guarda.
+2. **Apaga** "Allow public access to channels" y da clic en **Save changes** hasta abajo.
 
 **Copia tus dos llaves**
 Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. Copia en tu nota:
@@ -73,7 +74,9 @@ Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. C
 ## 3. Ponlo en internet (5 min)
 
 1. Entra a <https://vercel.com> → **Sign Up** → **Continue with GitHub** (el plan gratis **Hobby**).
-2. Da clic en **Add New…** → **Project**, busca tu repositorio (`nuestro-depa`) y da clic en **Import**.
+   Si Vercel te pide confirmar que eres tú con un código de 6 dígitos que llega a tu email, o te sugiere activar
+   la verificación en dos pasos, es normal: escribe el código (o elige "remind me later") y sigue.
+2. Da clic en **Add New…** → **Project**. Si estás en más de un equipo, elige el **personal** (dice **Hobby**), no uno del trabajo. Busca tu repositorio (`nuestro-depa`) y da clic en **Import**.
 3. Abre **Environment Variables** y agrega estas, una por una (Key a la izquierda, Value a la derecha):
 
 | Key | Value |
