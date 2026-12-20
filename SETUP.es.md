@@ -1,5 +1,7 @@
 # Haz tu propio Apartment 207
 
+> **La forma más fácil:** la [página de setup guiada](https://apartment-207.vercel.app/setup) hace casi todo por ti (escribe el SQL con sus nombres y su zona horaria, tiene enlaces directos a cada pantalla y un botón **Deploy** de un clic). Esta página es lo mismo, por escrito.
+
 Unos **30 minutos**, sin programar. Todo es **gratis**. Solo necesitas una computadora y un email.
 Una persona hace la configuración; la otra solo recibe un link y una contraseña al final.
 

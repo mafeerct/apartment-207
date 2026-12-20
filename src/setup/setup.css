@@ -1,0 +1,91 @@
+/* /setup — the guide page. Pixel-UI cards on the dark wall; the dashboard drawings are plain and light. */
+.setup-root {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  background: radial-gradient(ellipse at 50% 0%, rgba(120, 70, 36, 0.35), transparent 60%), #140d0a;
+  color: #f4e6cf;
+}
+.setup { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.setup a { color: #f7d96b; }
+.setup code { font-family: var(--hand); font-size: 1.1em; }
+.setup-head { display: flex; gap: 18px; align-items: center; margin-bottom: 24px; }
+.setup-head img { image-rendering: auto; box-shadow: 0 0 0 4px #1d110b, 0 0 0 8px #c9a477; flex: none; }
+.setup-kicker { margin: 0; font-family: var(--label); font-size: 12px; letter-spacing: 1px; color: #c9a477; }
+.setup h1 { margin: 2px 0 6px; font-size: 30px; color: #f7d96b; line-height: 1.05; }
+.setup-lede { margin: 0; font-family: var(--hand); font-size: 22px; line-height: 1.1; }
+.setup-card {
+  margin: 0 0 26px;
+  padding: 18px 18px 16px;
+  background: #2a1c16;
+  box-shadow: 0 0 0 4px #1d110b, 0 0 0 8px #6b4a32, 8px 8px 0 8px rgba(0, 0, 0, 0.4);
+}
+.setup-card h2 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font-size: 21px; color: #f7d96b; }
+.setup-card p, .setup-list { font-family: var(--hand); font-size: 21px; line-height: 1.15; margin: 0 0 12px; }
+.setup-card b { color: #fff3d6; font-weight: 400; text-decoration: underline; text-decoration-color: rgba(247, 217, 107, 0.5); }
+.setup-n { display: inline-grid; place-items: center; width: 30px; height: 30px; background: #f7d96b; color: #1d110b; font-size: 17px; box-shadow: 0 0 0 3px #1d110b; }
+.setup-time { margin-left: auto; font-family: var(--label); font-size: 11px; color: #c9a477; letter-spacing: 1px; }
+.setup-note { opacity: 0.75; }
+.setup-warn { color: #ffb0a0; }
+.setup-list { padding-left: 20px; }
+.setup-list li { margin-bottom: 6px; }
+.setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 560px) { .setup-grid { grid-template-columns: 1fr; } .setup-head { align-items: flex-start; } }
+.setup-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.setup-field span { font-family: var(--label); font-size: 11px; letter-spacing: 1px; color: #c9a477; }
+.setup-field input, .setup-field select {
+  font-family: var(--hand); font-size: 21px; padding: 6px 8px; border: 0; color: #2b1b14; background: #f4e6cf;
+  box-shadow: 0 0 0 3px #1d110b; border-radius: 0; min-width: 0;
+}
+.setup-field.is-bad input { box-shadow: 0 0 0 3px #b8303f; }
+.setup-go {
+  display: inline-block; margin: 0 10px 12px 0; padding: 8px 12px 7px; font-family: var(--label); font-size: 11px;
+  color: #1d110b !important; background: #f7d96b; text-decoration: none; box-shadow: 0 0 0 3px #1d110b, 3px 3px 0 3px rgba(0, 0, 0, 0.4);
+}
+.setup-go:hover { background: #ffe68f; }
+.setup-gos { display: flex; flex-wrap: wrap; }
+.setup-deploy { display: inline-block; margin: 2px 0 14px; }
+.setup-chip {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 2px 8px; border: 0; cursor: pointer; color: #2b1b14;
+  background: #f4e6cf; box-shadow: 0 0 0 2px #1d110b; font-size: 18px; vertical-align: middle;
+}
+.setup-chip code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.setup-chip span { font-family: var(--label); font-size: 10px; color: #8e1f2c; flex: none; }
+.setup-code { margin: 0 0 12px; box-shadow: 0 0 0 3px #1d110b; background: #120b07; }
+.setup-code.is-off { opacity: 0.45; }
+.setup-code-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; background: #3a2a22; font-family: var(--label); font-size: 9px; }
+.setup-code-bar button { border: 0; padding: 5px 10px; font-family: var(--label); font-size: 10px; color: #1d110b; background: #f7d96b; cursor: pointer; }
+.setup-code-bar button:disabled { cursor: default; }
+.setup-code pre { margin: 0; padding: 10px; overflow-x: auto; font-family: var(--hand); font-size: 17px; line-height: 1.15; color: #cfe8c4; white-space: pre; }
+.setup-env { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+.setup-env th, .setup-env td { text-align: left; padding: 6px 4px; border-bottom: 2px solid #3a2a22; vertical-align: middle; }
+.setup-env th { width: 1%; white-space: nowrap; }
+.setup-env th code { font-size: 16px; color: #c9a477; }
+@media (max-width: 560px) {
+  .setup-env, .setup-env tbody, .setup-env tr, .setup-env th, .setup-env td { display: block; width: auto; }
+  .setup-env th { border-bottom: 0; padding-bottom: 0; }
+}
+.setup-hint { font-family: var(--hand); font-size: 18px; opacity: 0.7; }
+.setup-foot { text-align: center; font-family: var(--label); font-size: 10px; }
+
+/* the dashboard drawings */
+.mock { margin: 4px 0 14px; background: #fafafa; color: #1f1f1f; box-shadow: 0 0 0 3px #1d110b; font-family: system-ui, -apple-system, sans-serif; }
+.mock-bar { display: flex; align-items: center; gap: 5px; padding: 6px 8px; background: #e6e6e6; }
+.mock-bar i { width: 8px; height: 8px; border-radius: 50%; background: #c4c4c4; }
+.mock-bar span { margin-left: 8px; padding: 2px 8px; font-size: 11px; color: #555; background: #fff; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock-body { padding: 12px 14px 14px; }
+.mock-title { margin: 0 0 10px; font-size: 15px; font-weight: 600; }
+.mock-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 9px; margin-bottom: 6px; font-size: 13px; background: #fff; border: 1px solid #e2e2e2; border-radius: 6px; }
+.mock-row span { color: #666; flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+.mock-row b { color: #1f1f1f; text-decoration: none; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock-row.is-danger b { color: #b8303f; }
+.mock-btn { display: inline-block; margin-top: 4px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #fff; background: #1f9d63; border-radius: 6px; }
+.mock .is-target { outline: 3px solid #f2b300; outline-offset: 2px; animation: mock-pulse 1.2s steps(2, end) infinite; }
+@keyframes mock-pulse { 50% { outline-color: #ffd95a; } }
+.mock-toggle { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #ddd; color: #555; }
+.mock-check { font-style: normal; font-size: 12px; padding: 0 5px; border-radius: 3px; background: #1f9d63; color: #fff; }
+.mock-code { padding: 8px; margin-bottom: 6px; font-family: ui-monospace, monospace; font-size: 12px; background: #1e1e1e; color: #9cdcfe; border-radius: 6px; }
+.mock-ok { margin-top: 8px; font-size: 12px; color: #1f9d63; }
+@media (prefers-reduced-motion: reduce) { .mock .is-target { animation: none; } }

@@ -32,6 +32,16 @@ const SLOTS: { x: number; bottom: number; w: number; layer: 'back' | 'front' }[]
   { x: 373, bottom: 1431, w: 76, layer: 'front' },
   { x: 689, bottom: 1441, w: 76, layer: 'front' },
 ]
+/** the area under the tree where presents stand (for the first-visit tour) */
+export const PRESENTS_AREA = (() => {
+  const x0 = Math.min(...SLOTS.map((s) => s.x - s.w / 2))
+  const x1 = Math.max(...SLOTS.map((s) => s.x + s.w / 2))
+  const y1 = Math.max(...SLOTS.map((s) => s.bottom))
+  const y0 = Math.min(...SLOTS.map((s) => s.bottom)) - 110
+  return { left: x0, top: y0, width: x1 - x0, height: y1 - y0 }
+})()
+/** where the stocking hangs on the mantel */
+export const STOCKING_BOX = { left: 250, top: 846, width: 96, height: 132 }
 /** bags are narrower than boxes for the same slot */
 const width = (art: GiftArt, w: number) => Math.round(art.startsWith('bag') ? w * 0.82 : w)
 
@@ -107,7 +117,7 @@ export function Stocking({ onOpen }: { onOpen: () => void }) {
     <button
       type="button"
       className="stocking"
-      style={{ left: 250, top: 846, width: 96, height: 132 }}
+      style={STOCKING_BOX}
       aria-label={label}
       title={label}
       onClick={(e) => {

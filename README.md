@@ -18,7 +18,26 @@ grow, we'll see 🙂‍↔️
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
 [@mafeerct](https://instagram.com/mafeerct) and I hope it helps, or at least makes you smile.
 
-**→ [Try the demo](https://apartment-207.vercel.app)** · **→ [Make your own](SETUP.md)** (about 30 minutes, no coding) · [En español](SETUP.es.md)
+**→ [Try the demo](https://apartment-207.vercel.app)**
+
+## Make your own (about 15 minutes, no coding, free)
+
+1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
+   It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
+2. **Create a free Supabase project** and paste what the page gives you (it has a direct link to every screen).
+3. **Click Deploy** and paste the 5 values the page shows, each with its own copy button:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
+
+| Value Vercel asks for | What to put |
+|---|---|
+| `VITE_NAME_ONE` | Your name, as it should appear on your letter and presents |
+| `VITE_NAME_TWO` | The other person's name |
+| `VITE_TIMEZONE` | Where Christmas midnight counts, e.g. `Europe/Paris` or `America/Mexico_City` (the setup page picks yours) |
+| `VITE_SUPABASE_URL` | Your Supabase Project URL, like `https://abcdefgh.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase **publishable** key (starts with `sb_publishable_`). Never the secret one |
+
+Prefer a written guide? [English](SETUP.md) · [En español](SETUP.es.md)
 
 <!-- screenshot / gif here -->
 

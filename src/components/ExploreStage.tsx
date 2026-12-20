@@ -38,6 +38,8 @@ export function useCamera() {
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+/** the tallest screen shape (height ÷ width) the room is zoomed to fill */
+const MAX_TALL = 1.75
 const DRAG_START = 8 // px of horizontal movement before a touch becomes a swipe
 
 export function ExploreStage({
@@ -55,8 +57,11 @@ export function ExploreStage({
   const { w, h } = useViewport()
   const dpr = window.devicePixelRatio || 1
   const exploring = w / h < SW / SH
-  // fill the height exactly (a whole-pixel zoom when that trims only a sliver)
-  const exact = exploring ? h / SH : Math.min(w / SW, h / SH)
+  // fill the height exactly (a whole-pixel zoom when that trims only a sliver). On very tall screens
+  // (an iPhone app from the Home Screen has no browser bars) that would zoom in too much, so the room
+  // is never drawn taller than a screen 1.75× as tall as it is wide: the rest is a quiet dark wall.
+  const roomH = Math.min(h, w * MAX_TALL)
+  const exact = exploring ? roomH / SH : Math.min(w / SW, h / SH)
   const crisp = Math.floor(exact * PX * dpr + 0.01) / (PX * dpr)
   const scale = exploring ? exact : crisp > 0 && crisp / exact > 0.97 ? crisp : exact
   const viewW = exploring ? w / scale : SW

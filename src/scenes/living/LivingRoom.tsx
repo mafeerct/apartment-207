@@ -37,6 +37,7 @@ import { PresenceTag } from './Presence'
 import { AvatarSetup, avatarPostponed } from './AvatarSetup'
 import { RecordPlayerHotspot, RecordPlayerPanel } from './RecordPlayer'
 import { useMusic } from '../../data/SpotifyPlayer'
+import { markTourDone, tourDone, TourCard, TourSpot, useTourSteps } from './RoomTour'
 
 
 type Open = { kind: 'letter'; owner: Person; rect: DOMRect } | { kind: 'notes' } | null
@@ -76,6 +77,23 @@ export function LivingRoom({ intro }: { intro: boolean }) {
     return () => window.clearTimeout(t)
   }, [needsFace, intro])
 
+  // first visit: a short tour of the room, once the portrait question is out of the way and nothing is open
+  const tourSteps = useTourSteps(home.me)
+  const [tour, setTour] = useState<number | null>(null)
+  const somethingOpen = !!open || !!present || wrapping || hifi || clockOpen || faceOpen
+  const tourCanStart = !!home.me && home.status === 'ready' && !needsFace && !somethingOpen && tourDone(home.me) === false
+  useEffect(() => {
+    if (!tourCanStart || tour !== null) return
+    const t = window.setTimeout(() => setTour(0), intro ? 9000 : 1500)
+    return () => window.clearTimeout(t)
+  }, [tourCanStart, tour, intro])
+  const endTour = useCallback(() => {
+    if (home.me) markTourDone(home.me)
+    setTour(-1)
+  }, [home.me])
+  const nextTour = useCallback(() => setTour((i) => (i === null || i + 1 >= tourSteps.length ? (endTour(), -1) : i + 1)), [tourSteps.length, endTour])
+  const tourStep = tour !== null && tour >= 0 ? tourSteps[tour] : null
+
   // when the other person comes home while you're here: a soft ding, and the cat goes to say hello
   const other = home.me ? (home.me === 'one' ? 'two' : 'one') : null
   const otherHere = !!other && home.here.includes(other)
@@ -109,7 +127,7 @@ export function LivingRoom({ intro }: { intro: boolean }) {
   return (
     <div className="scene scene-living">
       <ExploreStage width={ROOM_W} height={ROOM_H} startX={intro && !reduced ? 0 : CAMERA_HOME}>
-        <CatCamera cat={cat} />
+        <CatCamera cat={cat} paused={!!tourStep} />
         <div className="camera" style={{ width: ROOM_W, height: ROOM_H }}>
           <WindowView reduced={reduced} bird={cat.bird} birdDir={cat.birdDir} />
           <RoomArt />
@@ -170,9 +188,13 @@ export function LivingRoom({ intro }: { intro: boolean }) {
           {/* optional painted foreground (e.g. rug edge, garland) that passes in front of the cat for depth */}
           <PaintedLayer src="living/foreground.png" box={{ left: 0, top: 0, width: ROOM_W, height: ROOM_H }} fallback={null} style={{ pointerEvents: 'none' }} />
           <div className={!lamps.on.lantern && !lamps.on.table ? 'room-light is-dim' : 'room-light'} aria-hidden />
+          {tourStep && !somethingOpen && <TourSpot step={tourStep} />}
         </div>
       </ExploreStage>
 
+      <AnimatePresence>
+        {tourStep && !somethingOpen && <TourCard step={tourStep} index={tour!} count={tourSteps.length} onNext={nextTour} onSkip={endTour} />}
+      </AnimatePresence>
       <PresenceTag onEditMe={() => setFaceOpen(true)} />
       <AnimatePresence>{faceOpen && <AvatarSetup key="face" onDone={closeFace} />}</AnimatePresence>
       {hifi && <RecordPlayerPanel onClose={closeHifi} />}
@@ -233,7 +255,7 @@ function FloorHit({ onTap }: { onTap: (p: { x: number; y: number }) => void }) {
  * it only moves when she gets near the edge of the screen (a dead zone), and never while
  * you are swiping. Afterwards it stays where it is — it is never reset.
  */
-function CatCamera({ cat }: { cat: ReturnType<typeof useCatBrain> }) {
+function CatCamera({ cat, paused }: { cat: ReturnType<typeof useCatBrain>; paused: boolean }) {
   const cam = useCamera()
   const last = useRef<number | null>(null)
   const wasFollowing = useRef(false)
@@ -242,6 +264,10 @@ function CatCamera({ cat }: { cat: ReturnType<typeof useCatBrain> }) {
     const dt = last.current === null ? 16 : Math.min(100, time - last.current)
     last.current = time
     if (!cam.exploring || cam.dragging()) return
+    if (paused) {
+      framedArrival.current = true // the tour moves the camera; don't snap back to the tree afterwards
+      return
+    }
     if (!cat.following.current) {
       // the first time she stops by the tree, frame the tree with her next to it
       if (wasFollowing.current && !framedArrival.current && Math.abs(cat.x.get() - CAT_SPOTS.tree.x) < 20) {
