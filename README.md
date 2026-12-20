@@ -20,7 +20,7 @@ If you make one, I'd love to see it. Send me all your feedback on Instagram:
 
 **→ [Try the demo](https://apartment-207.vercel.app)**
 
-## Make your own (about 15 minutes, no coding, free)
+## Make your own (about 15 minutes, no coding required)
 
 1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
    It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
