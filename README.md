@@ -13,7 +13,7 @@ a little note). You can both see the presents sitting there with your names on t
 anything until midnight on Christmas. Then you open them together, wherever you both are!
 
 This is a first version, it's a little test for this Christmas. After the holidays the apartment might
-grow, we'll see 🙂‍↔️
+grow (we'll see 🤞)
 
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
 [@maferyaps](https://instagram.com/maferyaps) and I hope it helps, or at least makes you smile.
