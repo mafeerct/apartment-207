@@ -1,6 +1,6 @@
-# Apartment 207 🎄🐈
+# Apartment 207 🌟🎄
 
-**For my long-distance girliesssss!**
+**for my long-distance girliesssss!**
 
 This is my second Christmas without my boyfriend, about 9,500 km apart, so we're trying to keep these
 little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
