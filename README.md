@@ -1,6 +1,6 @@
 # Apartment 207 🌟🎄
 
-**for my girlies in a long-distance relationship**
+**For my girlies in a long-distance relationship**
 
 A tiny pixel christmas apartment for you and your person. Free template, 15-20 min setup, runs on your own
 free accounts so only you two have the key.
@@ -27,7 +27,7 @@ grow (we'll see 🤞)
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
 [@maferyaps](https://instagram.com/maferyaps) and I hope it helps, or at least makes you smile.
 
-## Make your own (about 15–20 minutes, no coding required)
+## Make your own (about 15-20 minutes, no coding required)
 
 1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
    It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
