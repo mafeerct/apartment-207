@@ -1,9 +1,9 @@
 # Apartment 207 🌟🎄
 
-**for my vibe coding girls in a long-distance relationship 🗝️**
+**for my girlies in a long-distance relationship**
 
-a tiny pixel christmas apartment for you and your person. free template, ~15–20 min setup, runs on your own
-free accounts so only you two have the key. not even me can get in.
+A tiny pixel christmas apartment for you and your person. Free template, 15-20 min setup, runs on your own
+free accounts so only you two have the key.
 
 **→ [try the demo](https://apartment-207.vercel.app)** · **[step-by-step setup](https://apartment-207.vercel.app/setup)**
 
@@ -11,17 +11,17 @@ free accounts so only you two have the key. not even me can get in.
 
 <img src="docs/apartment.gif" alt="the pixel living room: a christmas tree with letters hanging on it, snow falling outside the window, a fire, and a ginger cat sitting by the presents" width="360" />
 
-This is my second Christmas without my boyfriend, about 9,500 km apart and we're trying to keep these
-little moments alive anyway. So I tried to build this for you guys, a home away from home: apartment 207.
+This is my second Christmas without my boyfriend so to feel a little closer I decided to build 
+my own living room. Where we can hang out together on this holiday, even when we're about 9,500 km apart.
 
-Basically you each get a key to the same tiny place, a ginger cat walks you down the hallway, you knock,
-and you're in your living room: the tree, the fire, snow outside, your letters to Santa hanging on the
+Basically you each get a key to the same place, a ginger cat walks you down the hallway, you knock,
+and you're in your living room with a: xmas tree, fire, snow outside, your letters to Santa hanging on the
 branches. There's a board for you to leave each other post-its, you can make a playlist on Spotify, add
 songs to it and listen from your record player, and put a real present under the tree (a link, a photo,
 a little note). You can both see the presents sitting there with your names on them, but nobody can open
 anything until midnight on Christmas. Then you open them together, wherever you both are!
 
-This is a first version, it's a little test for this Christmas. After the holidays the apartment might
+This is a first version, it's a little test for this season. After the holidays the apartment might
 grow (we'll see 🤞)
 
 If you make one, I'd love to see it. Send me all your feedback on Instagram:
