@@ -57,6 +57,7 @@ select id, 'two', 'SECOND NAME' from auth.users where email = 'second.person@exa
 **Keep "who's home" private**
 1. Left sidebar → **Realtime** → **Settings**.
 2. Turn **off** "Allow public access to channels" and click **Save changes** at the bottom.
+   It asks you to confirm: click **Save changes** again, or it won't be saved.
 
 **Copy your two keys**
 Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy into your note:

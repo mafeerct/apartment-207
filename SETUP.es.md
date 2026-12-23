@@ -57,6 +57,7 @@ select id, 'two', 'SEGUNDO NOMBRE' from auth.users where email = 'segunda.person
 **Que "quién está en casa" sea privado**
 1. Barra izquierda → **Realtime** → **Settings**.
 2. **Apaga** "Allow public access to channels" y da clic en **Save changes** hasta abajo.
+   Te pide confirmar: da clic en **Save changes** otra vez, o no se guarda.
 
 **Copia tus dos llaves**
 Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. Copia en tu nota:

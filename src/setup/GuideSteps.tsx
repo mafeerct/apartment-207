@@ -138,8 +138,8 @@ export function GuideSteps() {
 
       <Step n={2} id="accounts" title="make your two keys" time="2 min">
         <p>
-          click <b>Add user</b>, then <b>Create new user</b>, once for each of you. type the email and a password, and tick{' '}
-          <b>Auto Confirm User</b>. (don’t use “Send invitation”, its link doesn’t work for this.)
+          the button opens the window to make an account. type your email and a password, leave <b>Auto confirm user</b> ticked and click{' '}
+          <b>Create user</b>. then do the same for your person (click <b>Add user</b>, then <b>Create new user</b>). write both passwords down.
         </p>
         <ul className="setup-list">
           <li>
@@ -149,11 +149,11 @@ export function GuideSteps() {
             {nameTwo.trim() || 'them'}: <Copy text={e2} />
           </li>
         </ul>
-        <Go href={`${SB}/auth/users`}>open Users</Go>
-        <Mock url="supabase.com/dashboard/project/…/auth/users" title="Create new user">
+        <Go href={`${SB}/auth/users?new=true`}>make an account</Go>
+        <Mock url="supabase.com/dashboard/project/…/auth/users" title="Create a new user">
           <MockRow label="Email" value={e1} />
           <MockRow label="Password" value="••••••••" />
-          <MockCheck label="Auto Confirm User" />
+          <MockCheck label="Auto confirm user?" />
           <MockButton>Create user</MockButton>
         </Mock>
       </Step>
@@ -194,6 +194,10 @@ export function GuideSteps() {
           <MockButton>Save changes</MockButton>
         </Mock>
         <Go href={`${SB}/realtime/settings`}>open the second one</Go>
+        <p className="setup-note">
+          for the second one, <b>Save changes</b> is all the way down the page, and then it asks you again: click <b>Save changes</b> one more
+          time or it won’t save. (if it says “No Realtime RLS policies found”, you skipped step 3.)
+        </p>
       </Step>
 
       <Step n={5} id="deploy" title="put it online" time="5 min">
@@ -253,7 +257,7 @@ export function GuideSteps() {
 
       <Step n={6} id="home" title="move in" time="1 min">
         <p>
-          when vercel shows the confetti, click the picture of your site. knock on the door and sign in with your email and password. then send{' '}
+          when vercel shows the confetti, click the picture of your site. knock on the door and sign in with your email and password (the note calls it “the secret word”). then send{' '}
           {nameTwo.trim() || 'them'}, privately, the site address, their email and their password.
         </p>
         <p className="setup-note">
