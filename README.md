@@ -30,9 +30,10 @@ If you make one, I'd love to see it. Send me all your feedback on Instagram:
 ## Make your own (about 15-20 minutes, no coding required)
 
 1. **Open the [step-by-step setup page](https://apartment-207.vercel.app/setup)** and type your two names and emails.
-   It writes everything for you: the database setup with your timezone, and the SQL that tells the apartment who is who.
-2. **Create a free Supabase project** and paste what the page gives you (it has a direct link to every screen).
-3. **Click Deploy** and paste the 5 values the page shows, each with its own copy button:
+   It writes everything for you, and has a message you can paste in Claude Code if you want it to go through the steps with you.
+2. **Create a free Supabase project**, make your two accounts, and paste the one text the page gives you.
+3. **Put it online**: the page opens Vercel with almost everything filled in, you only paste your publishable key.
+   (Or use this button and fill in the 5 values yourself:)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
 

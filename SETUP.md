@@ -14,13 +14,7 @@ You'll use three free services:
 
 ---
 
-## 1. Copy the project (2 min)
-
-1. Create a free account at <https://github.com> if you don't have one.
-2. Open this project on GitHub and click the green **Use this template** button → **Create a new repository**.
-3. Give it a name (e.g. `our-apartment`), choose **Private**, and click **Create repository**.
-
-## 2. Create your private database (10 min)
+## 1. Create your private database (5 min)
 
 **Create the project**
 1. Go to <https://supabase.com> → **Start your project** → sign up (the "Continue with GitHub" button is easiest).
@@ -29,26 +23,17 @@ You'll use three free services:
    **Generate a password** (you won't need it again), keep the region it suggests and leave the other boxes as they are.
 4. Wait about 2 minutes while it's created.
 
-**Create the tables and the security rules**
-1. In your copy on GitHub, open the folder **supabase** → file **setup.sql** → click the **Copy raw file** button (two squares icon).
-2. In Supabase, left sidebar → **SQL Editor** → **New query** → paste.
-3. *Optional*: presents open at midnight on Christmas in New York. To use your own timezone, find
-   `America/New_York` in the pasted text (Ctrl/Cmd + F) and replace it with yours, e.g. `Europe/Paris`,
-   `Europe/London`, `America/Mexico_City`, `America/Los_Angeles`
-   ([full list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), column "TZ identifier").
-4. Click **Run**. You should see **Success. No rows returned**. Run it only once.
-
-**Close the door to strangers**
-1. Left sidebar → **Authentication** → **Sign In / Providers** (sometimes called **Providers** or **Settings**).
-2. Turn **off** "Allow new users to sign up" and save.
+## 2. Make it yours (5 min)
 
 **Create your two accounts**
 1. **Authentication** → **Users** → **Add user** → **Create new user**.
 2. Enter the first person's email and a password, tick **Auto Confirm User**, and create it.
    Do the same for the second person. (Don't use "Send invitation": its link doesn't work for this.)
 
-**Tell the apartment who is who**
-1. **SQL Editor** → **New query** → paste this, put your two emails and names in it, and click **Run**:
+**Build the apartment**
+1. Open [supabase/setup.sql](supabase/setup.sql) and click the **Copy raw file** button (two squares icon).
+2. In Supabase, left sidebar → **SQL Editor** → **New query** → paste. Don't run it yet.
+3. Go to the very end of what you pasted and paste this below it, with your two emails and names:
 
 ```sql
 insert into public.members (user_id, person, display_name)
@@ -57,8 +42,17 @@ insert into public.members (user_id, person, display_name)
 select id, 'two', 'SECOND NAME' from auth.users where email = 'second.person@example.com';
 ```
 
-2. Check it worked: run `select person, display_name from public.members;`. You should see **2 rows**.
+4. *Optional*: presents open at midnight on Christmas in New York. To use your own timezone, find
+   `America/New_York` in the pasted text (Ctrl/Cmd + F) and replace it with yours, e.g. `Europe/Paris`,
+   `Europe/London`, `America/Mexico_City`, `America/Los_Angeles`
+   ([full list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), column "TZ identifier").
+5. Click **Run**, only once. You should see **Success. No rows returned**.
+6. Check it worked: in a **New query**, run `select person, display_name from public.members;`. You should see **2 rows**.
    (Remember who is `one` and who is `two`: you'll use the same order for the names in step 3.)
+
+**Close the door to strangers**
+1. Left sidebar → **Authentication** → **Sign In / Providers** (sometimes called **Providers** or **Settings**).
+2. Turn **off** "Allow new users to sign up" and save.
 
 **Keep "who's home" private**
 1. Left sidebar → **Realtime** → **Settings**.
@@ -73,18 +67,17 @@ Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy in
 
 ## 3. Put it online (5 min)
 
-1. Go to <https://vercel.com> → **Sign Up** → **Continue with GitHub** (the free **Hobby** plan).
-   If Vercel asks you to confirm it's you with a 6-digit code sent to your email, or suggests turning on
-   two-step login, that's normal: type the code (or choose "remind me later") and carry on.
-2. Click **Add New…** → **Project**. If you're in more than one team, pick your **personal** one (it says **Hobby**), not a work team. Find your repository (`our-apartment`) and click **Import**.
-3. Open **Environment Variables** and add these, one by one (Key on the left, Value on the right):
+1. Open [this Vercel page](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) and choose **Continue with GitHub**.
+   Vercel makes your own copy of the code on GitHub (if you don't have an account, it asks you to make one).
+   If it sends a 6-digit code to your email or suggests two-step login, that's normal: type the code (or choose **Skip Setup**, then **Remind Me in 1 Day**) and carry on.
+2. Under **Vercel Team**, pick your **personal** account (it says **Hobby**), not a work team, and click **Create**.
+3. Fill in the boxes:
 
 | Key | Value |
 |---|---|
 | `VITE_NAME_ONE` | the first name (same person as `one` above) |
 | `VITE_NAME_TWO` | the second name |
-| `VITE_TREE` | your tree: `classic`, `golden`, `snowy`, `handmade` or `dark` (or leave out for classic) |
-| `VITE_TIMEZONE` | the same timezone as in step 2, e.g. `Europe/Paris` (or leave out for New York) |
+| `VITE_TIMEZONE` | the same timezone as in step 2, e.g. `Europe/Paris` (New York is `America/New_York`) |
 | `VITE_SUPABASE_URL` | your Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | your publishable key |
 
@@ -161,3 +154,14 @@ Send them, privately: the site address, their email, and their password. They kn
 - **Forgot a password?** Supabase → Authentication → Users → the person → **⋯** → reset or set a new password.
 - **Free plans**: Supabase pauses projects after a week without any visit; just open the site (or click **Restore** in Supabase).
 - **Next Christmas**: dates are set for 2026 for now. An update is coming.
+
+---
+
+## If you're Claude Code helping someone with this
+
+- Go one step at a time, say exactly what to click, and wait until they say it worked.
+- They make the accounts and type the passwords themselves. Never ask for a password or for the **secret** / **service_role** key, and never put them in a file.
+- Make the database text for them so it's a single paste: all of `supabase/setup.sql` with their timezone, then the two `insert` lines from step 2 with their names and emails.
+  The two accounts must exist first, or those lines add nobody.
+- Make the Vercel link for them too: `envDefaults` (URL-encoded JSON) fills in the two names, the timezone and the Project URL. They paste the publishable key themselves.
+- It's done when the door asks for an email, both people can sign in, and new sign-ups are off.

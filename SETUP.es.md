@@ -14,13 +14,7 @@ Vas a usar tres servicios gratuitos:
 
 ---
 
-## 1. Copia el proyecto (2 min)
-
-1. Crea una cuenta gratis en <https://github.com> si no tienes.
-2. Abre este proyecto en GitHub y da clic en el botón verde **Use this template** → **Create a new repository**.
-3. Ponle un nombre (por ejemplo `nuestro-depa`), elige **Private** y da clic en **Create repository**.
-
-## 2. Crea tu base de datos privada (10 min)
+## 1. Crea tu base de datos privada (5 min)
 
 **Crea el proyecto**
 1. Entra a <https://supabase.com> → **Start your project** → regístrate (lo más fácil es "Continue with GitHub").
@@ -29,26 +23,17 @@ Vas a usar tres servicios gratuitos:
    da clic en **Generate a password** (no la vas a necesitar después), deja la región que sugiere y lo demás como está.
 4. Espera unos 2 minutos.
 
-**Crea las tablas y las reglas de seguridad**
-1. En tu copia de GitHub, abre la carpeta **supabase** → archivo **setup.sql** → botón **Copy raw file** (el ícono de dos cuadritos).
-2. En Supabase, barra izquierda → **SQL Editor** → **New query** → pega.
-3. *Opcional*: los regalos se abren a medianoche de Navidad en Nueva York. Para usar tu zona horaria, busca
-   `America/New_York` en el texto (Ctrl/Cmd + F) y cámbialo por la tuya, por ejemplo `America/Mexico_City`,
-   `Europe/Madrid`, `America/Bogota`, `America/Argentina/Buenos_Aires`
-   ([lista completa](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), columna "TZ identifier").
-4. Da clic en **Run**. Debe salir **Success. No rows returned**. Córrelo solo una vez.
-
-**Cierra la puerta a extraños**
-1. Barra izquierda → **Authentication** → **Sign In / Providers** (a veces se llama **Providers** o **Settings**).
-2. **Apaga** "Allow new users to sign up" y guarda.
+## 2. Hazlo suyo (5 min)
 
 **Crea sus dos cuentas**
 1. **Authentication** → **Users** → **Add user** → **Create new user**.
 2. Escribe el email de la primera persona y una contraseña, marca **Auto Confirm User** y créala.
    Haz lo mismo con la segunda persona. (No uses "Send invitation": ese link no funciona aquí.)
 
-**Dile al depa quién es quién**
-1. **SQL Editor** → **New query** → pega esto, pon sus dos emails y nombres, y da clic en **Run**:
+**Construye el depa**
+1. Abre [supabase/setup.sql](supabase/setup.sql) y da clic en **Copy raw file** (el ícono de dos cuadritos).
+2. En Supabase, barra izquierda → **SQL Editor** → **New query** → pega. Todavía no lo corras.
+3. Ve hasta el final de lo que pegaste y pega esto debajo, con sus dos emails y nombres:
 
 ```sql
 insert into public.members (user_id, person, display_name)
@@ -57,8 +42,17 @@ insert into public.members (user_id, person, display_name)
 select id, 'two', 'SEGUNDO NOMBRE' from auth.users where email = 'segunda.persona@ejemplo.com';
 ```
 
-2. Revisa que funcionó: corre `select person, display_name from public.members;`. Deben salir **2 filas**.
+4. *Opcional*: los regalos se abren a medianoche de Navidad en Nueva York. Para usar tu zona horaria, busca
+   `America/New_York` en el texto (Ctrl/Cmd + F) y cámbialo por la tuya, por ejemplo `America/Mexico_City`,
+   `Europe/Madrid`, `America/Bogota`, `America/Argentina/Buenos_Aires`
+   ([lista completa](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), columna "TZ identifier").
+5. Da clic en **Run**, una sola vez. Debe salir **Success. No rows returned**.
+6. Revisa que funcionó: en un **New query**, corre `select person, display_name from public.members;`. Deben salir **2 filas**.
    (Acuérdate de quién es `one` y quién es `two`: usarás el mismo orden para los nombres en el paso 3.)
+
+**Cierra la puerta a extraños**
+1. Barra izquierda → **Authentication** → **Sign In / Providers** (a veces se llama **Providers** o **Settings**).
+2. **Apaga** "Allow new users to sign up" y guarda.
 
 **Que "quién está en casa" sea privado**
 1. Barra izquierda → **Realtime** → **Settings**.
@@ -73,18 +67,17 @@ Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. C
 
 ## 3. Ponlo en internet (5 min)
 
-1. Entra a <https://vercel.com> → **Sign Up** → **Continue with GitHub** (el plan gratis **Hobby**).
-   Si Vercel te pide confirmar que eres tú con un código de 6 dígitos que llega a tu email, o te sugiere activar
-   la verificación en dos pasos, es normal: escribe el código (o elige "remind me later") y sigue.
-2. Da clic en **Add New…** → **Project**. Si estás en más de un equipo, elige el **personal** (dice **Hobby**), no uno del trabajo. Busca tu repositorio (`nuestro-depa`) y da clic en **Import**.
-3. Abre **Environment Variables** y agrega estas, una por una (Key a la izquierda, Value a la derecha):
+1. Abre [esta página de Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) y elige **Continue with GitHub**.
+   Vercel hace tu propia copia del código en GitHub (si no tienes cuenta, te pide crearla).
+   Si te manda un código de 6 dígitos por email o te sugiere la verificación en dos pasos, es normal: escribe el código (o elige **Skip Setup** y luego **Remind Me in 1 Day**) y sigue.
+2. En **Vercel Team**, elige tu cuenta **personal** (dice **Hobby**), no una del trabajo, y da clic en **Create**.
+3. Llena los cuadritos:
 
 | Key | Value |
 |---|---|
 | `VITE_NAME_ONE` | el primer nombre (la misma persona que `one` arriba) |
 | `VITE_NAME_TWO` | el segundo nombre |
-| `VITE_TREE` | su árbol: `classic` (clásico), `golden` (dorado), `snowy` (nevado), `handmade` (hecho a mano) o `dark` (o no la pongas para el clásico) |
-| `VITE_TIMEZONE` | la misma zona horaria del paso 2, por ejemplo `America/Mexico_City` (o no la pongas para Nueva York) |
+| `VITE_TIMEZONE` | la misma zona horaria del paso 2, por ejemplo `America/Mexico_City` (Nueva York es `America/New_York`) |
 | `VITE_SUPABASE_URL` | tu Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | tu publishable key |
 
