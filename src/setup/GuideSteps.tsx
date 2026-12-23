@@ -7,7 +7,6 @@
  */
 import { useMemo, useState, type ReactNode } from 'react'
 import setupSqlRaw from '../../supabase/setup.sql?raw'
-import { zonedTimeToUtc } from '../lib/time'
 import { buildSetupSql, opensText } from './setupSql'
 import { claudeMessage } from './claudeMessage'
 import './setup.css'
@@ -57,10 +56,10 @@ export function GuideSteps() {
   const [nameTwo, setNameTwo] = useState('')
   const [emailTwo, setEmailTwo] = useState('')
   const [tz, setTz] = useState(guessTimezone)
-  const [theirTz, setTheirTz] = useState(guessTimezone)
-  const [opensInput, setOpensAt] = useState('2026-12-25T00:00')
-  const opensOk = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(opensInput)
-  const opensAt = opensOk ? opensInput.slice(0, 16) : '2026-12-25T00:00'
+  const [day, setDay] = useState('2026-12-25')
+  const [time, setTime] = useState('00:00')
+  const opensOk = /^\d{4}-\d{2}-\d{2}$/.test(day) && /^\d{2}:\d{2}/.test(time)
+  const opensAt = opensOk ? `${day}T${time.slice(0, 5)}` : '2026-12-25T00:00'
   const [dashUrl, setDashUrl] = useState('')
   const zones = useMemo(allTimezones, [])
 
@@ -98,25 +97,20 @@ export function GuideSteps() {
           <Field label="their name" value={nameTwo} onChange={setNameTwo} placeholder="their name" />
           <Field label="their email" value={emailTwo} onChange={setEmailTwo} placeholder="them@email.com" type="email" bad={!!emailTwo && !emailOk(emailTwo)} />
         </div>
-        <h3 className="setup-h3">when do the presents open?</h3>
-        <p>pick a moment when you’re both awake, so you can open them together. nobody can peek before that.</p>
+        <h3 className="setup-h3">pick a time when you want the gifts to be open</h3>
         <div className="setup-grid">
-          <Zone label="where you are" value={tz} onChange={setTz} zones={zones} />
-          <Zone label="where they are" value={theirTz} onChange={setTheirTz} zones={zones} />
-          <label className={`setup-field${opensOk ? '' : ' is-bad'}`}>
-            <span>day and time (yours)</span>
-            <input type="datetime-local" value={opensInput} min="2026-12-01T00:00" max="2027-01-31T23:59" onChange={(e) => setOpensAt(e.target.value)} />
+          <label className="setup-field">
+            <span>time zone</span>
+            <select value={tz} onChange={(e) => setTz(e.target.value)}>
+              {(zones.includes(tz) ? zones : [tz, ...zones]).map((z) => (
+                <option key={z}>{z}</option>
+              ))}
+            </select>
           </label>
+          <Field label="day" value={day} onChange={setDay} placeholder="" type="date" bad={!day} />
+          <Field label="time" value={time} onChange={setTime} placeholder="" type="time" bad={!time} />
         </div>
-        {opensOk ? (
-          <p className="setup-ok" aria-live="polite">
-            {nameOne.trim() || 'you'}: {momentIn(opensAt, tz, tz)}
-            <br />
-            {nameTwo.trim() || 'them'}: {momentIn(opensAt, tz, theirTz)}
-          </p>
-        ) : (
-          <p className="setup-warn">pick a day and a time.</p>
-        )}
+        {!opensOk && <p className="setup-warn">pick a day and a time.</p>}
         {sameEmail && <p className="setup-warn">the two emails are the same, each of you needs your own.</p>}
       </section>
 
@@ -322,27 +316,6 @@ export function GuideSteps() {
         <p className="setup-note">the little screens on this page are drawings, the real ones may look a bit different.</p>
       </section>
     </>
-  )
-}
-
-/** the moment picked in `tz`, as the clock on the wall reads it in `there` */
-function momentIn(opensAt: string, tz: string, there: string) {
-  const [y, mo, d, h, mi] = opensAt.split(/[-T:]/).map(Number)
-  const when = new Date(zonedTimeToUtc(y, mo, d, h, mi, 0, tz))
-  const day = when.toLocaleDateString('en-US', { timeZone: there, weekday: 'long', month: 'long', day: 'numeric' })
-  return `${day}, ${when.toLocaleTimeString('en-US', { timeZone: there, hour: 'numeric', minute: '2-digit' })}`.toLowerCase()
-}
-
-function Zone({ label, value, onChange, zones }: { label: string; value: string; onChange: (v: string) => void; zones: string[] }) {
-  return (
-    <label className="setup-field">
-      <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {(zones.includes(value) ? zones : [value, ...zones]).map((z) => (
-          <option key={z}>{z}</option>
-        ))}
-      </select>
-    </label>
   )
 }
 
