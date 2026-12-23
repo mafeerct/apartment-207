@@ -1,6 +1,6 @@
 # Make your own Apartment 207
 
-> **Easiest way:** the [guided setup page](https://apartment-207.vercel.app/setup) does most of this for you (it writes the SQL with your names and timezone, links straight to each screen, and has a one-click **Deploy** button). This page is the same thing in writing.
+> **Easiest way:** the [guided setup page](https://apartment-207.vercel.app/setup) does most of this for you (it writes the SQL with your names and the moment your presents open, links straight to each screen, and has a one-click **Deploy** button). This page is the same thing in writing.
 
 About **15–20 minutes** with the [setup page](https://apartment-207.vercel.app/setup), or about **30 minutes** following this page by hand. No coding. Everything is **free**. You only need a computer and an email address.
 One of you does the setup; the other just gets a link and a password at the end.
@@ -42,10 +42,11 @@ insert into public.members (user_id, person, display_name)
 select id, 'two', 'SECOND NAME' from auth.users where email = 'second.person@example.com';
 ```
 
-4. *Optional*: presents open at midnight on Christmas in New York. To use your own timezone, find
-   `America/New_York` in the pasted text (Ctrl/Cmd + F) and replace it with yours, e.g. `Europe/Paris`,
-   `Europe/London`, `America/Mexico_City`, `America/Los_Angeles`
-   ([full list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), column "TZ identifier").
+4. *Optional*: presents open at midnight on Christmas in New York. To pick your own day and time (one when you're
+   both awake!), find `timestamp '2026-12-25 00:00:00' at time zone 'America/New_York'` in the pasted text
+   (Ctrl/Cmd + F) and change the date, the time (24-hour clock) and the timezone, e.g.
+   `timestamp '2026-12-25 20:00:00' at time zone 'Europe/Paris'`
+   ([timezone list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), column "TZ identifier").
 5. Click **Run**, only once. You should see **Success. No rows returned**.
 6. Check it worked: in a **New query**, run `select person, display_name from public.members;`. You should see **2 rows**.
    (Remember who is `one` and who is `two`: you'll use the same order for the names in step 3.)
@@ -68,7 +69,7 @@ Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy in
 
 ## 3. Put it online (5 min)
 
-1. Open [this Vercel page](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) and choose **Continue with GitHub**.
+1. Open [this Vercel page](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_OPENS_AT%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDefaults=%7B%22VITE_OPENS_AT%22%3A%222026-12-25%2000%3A00%22%7D&envDescription=Your+two+names%2C+when+presents+open%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) and choose **Continue with GitHub**.
    Vercel makes your own copy of the code on GitHub (if you don't have an account, it asks you to make one).
    If it sends a 6-digit code to your email or suggests two-step login, that's normal: type the code (or choose **Skip Setup**, then **Remind Me in 1 Day**) and carry on.
 2. Under **Vercel Team**, pick your **personal** account (it says **Hobby**), not a work team, and click **Create**.
@@ -79,6 +80,7 @@ Left sidebar → **Project Settings** (gear) → **API** / **API Keys**. Copy in
 | `VITE_NAME_ONE` | the first name (same person as `one` above) |
 | `VITE_NAME_TWO` | the second name |
 | `VITE_TIMEZONE` | the same timezone as in step 2, e.g. `Europe/Paris` (New York is `America/New_York`) |
+| `VITE_OPENS_AT` | the same day and time as in step 2, e.g. `2026-12-25 20:00` |
 | `VITE_SUPABASE_URL` | your Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | your publishable key |
 
@@ -123,7 +125,7 @@ Music never plays by itself, and each of you listens on your own device (it isn'
 ## 6. Phone notifications (optional, 5 min)
 
 A little notification when the other person leaves you a post-it, a present (never saying what it is),
-a wish in their letter or a new song, and one at midnight on Christmas.
+a wish in their letter or a new song, and one when the presents can be opened.
 
 1. In GitHub, open your copy → **supabase/functions/notify/index.ts** → click the **Copy raw file** button
    (two squares, top right of the file).
@@ -132,7 +134,7 @@ a wish in their letter or a new song, and one at midnight on Christmas.
 4. At the bottom, **Function name**: `notify` → **Deploy function**.
 5. When it opens, go to the **Settings** tab, turn **off** "Verify JWT with legacy secret" → **Save changes**.
    (The function checks who is calling it by itself.)
-6. *(Christmas notification)* In GitHub open **supabase/christmas-timer.sql**, copy it, paste it in
+6. *("presents can be opened" notification)* In GitHub open **supabase/christmas-timer.sql**, copy it, paste it in
    Supabase → **SQL Editor** → **New query**, replace `YOUR-PROJECT-REF` with the letters in your
    Supabase address (`supabase.com/dashboard/project/`**these-letters**) and click **Run**.
 
@@ -156,13 +158,34 @@ Send them, privately: the site address, their email, and their password. They kn
 - **Free plans**: Supabase pauses projects after a week without any visit; just open the site (or click **Restore** in Supabase).
 - **Next Christmas**: dates are set for 2026 for now. An update is coming.
 
+### Change when the presents open
+
+Two places, with the same day, time and timezone in both:
+1. Supabase → **SQL Editor** → **New query** → paste this with your day, time (24-hour clock) and timezone → **Run**:
+
+```sql
+create or replace function public.christmas_has_come()
+returns boolean language sql stable set search_path = ''
+as $$ select now() >= (timestamp '2026-12-25 20:00:00' at time zone 'Europe/Paris') $$;
+```
+
+2. Vercel → **Settings** → **Environment Variables** → change `VITE_OPENS_AT` (e.g. `2026-12-25 20:00`) and `VITE_TIMEZONE`,
+   then **Deployments** → ⋯ → **Redeploy**. This one is the countdown; the first one is the real lock.
+
 ---
+
+## Doing it with Claude Code
+
+The [setup page](https://apartment-207.vercel.app/setup) writes a ready-to-paste message for Claude Code with everything already in it. Use that one: you only answer 3 times.
 
 ## If you're Claude Code helping someone with this
 
-- Go one step at a time, say exactly what to click, and wait until they say it worked.
-- They make the accounts and type the passwords themselves. Never ask for a password or for the **secret** / **service_role** key, and never put them in a file.
-- Make the database text for them so it's a single paste: all of `supabase/setup.sql` with their timezone, then the two `insert` lines from step 2 with their names and emails.
+If they pasted the message from the setup page, follow that message. If not:
+
+- Ask for everything in one go: both names, both emails, their timezone, and the day and time they want presents to open. Then only stop 3 times: (1) database and accounts, (2) build it and lock it, (3) put it online.
+- Do the preparation yourself. Don't clone or change the code, install anything or use a command line for Vercel or Supabase.
+- They make the accounts and type the passwords and email codes themselves. Never ask for those, or for the **secret** / **service_role** key, and never put them in a file. The publishable key is public by design, they can send it to you.
+- Make the database text for them so it's a single paste: all of `supabase/setup.sql`, then the function from "Change when the presents open" with their moment, then the two `insert` lines from step 2 with their names and emails.
   The two accounts must exist first, or those lines add nobody.
-- Make the Vercel link for them too: `envDefaults` (URL-encoded JSON) fills in the two names, the timezone and the Project URL. They paste the publishable key themselves.
+- Make the Vercel link for them too: `envDefaults` (URL-encoded JSON) fills in all six boxes.
 - It's done when the door asks for an email, both people can sign in, and new sign-ups are off.

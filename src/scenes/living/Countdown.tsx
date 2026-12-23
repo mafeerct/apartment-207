@@ -1,13 +1,13 @@
 /**
  * The retro clock on the bottom shelf (living/clock.webp) counts down to
- * midnight on 25 December 2026 in your timezone (see lib/time.ts).
+ * the moment your presents open: the day and time you picked (see lib/time.ts).
  * The digits are real text drawn on the clock's screen. It is the ONLY countdown in the
  * apartment: tapping it shows the same numbers bigger (ClockZoom), then goes away again.
  */
 import { ROOM } from './roomLayout'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { CHRISTMAS_TARGET_MS, clockNow, remainingUntil } from '../../lib/time'
+import { CHRISTMAS_TARGET_MS, GREETING, UNTIL, clockNow, remainingUntil } from '../../lib/time'
 import { usePainted } from '../../components/PaintedLayer'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -38,7 +38,7 @@ function useRemaining() {
 }
 
 const label = (r: ReturnType<typeof remainingUntil>) =>
-  r.done ? 'Merry Christmas, my love.' : `${r.days} days, ${r.hours} hours, ${r.minutes} minutes and ${r.seconds} seconds until Christmas`
+  r.done ? `${GREETING} my love.` : `${r.days} days, ${r.hours} hours, ${r.minutes} minutes and ${r.seconds} seconds ${UNTIL}`
 
 export function Countdown({ onOpen }: { onOpen: () => void }) {
   const r = useRemaining()
@@ -58,13 +58,13 @@ export function Countdown({ onOpen }: { onOpen: () => void }) {
       style={{ left: c.left, top: c.top, width: c.width, height: c.height }}
       onClick={onOpen}
       aria-label={`${label(r)}. Tap to read it bigger.`}
-      title="Until Christmas"
+      title={UNTIL}
     >
       {painted !== false ? <img src="/art/living/clock.webp" alt="" draggable={false} width={c.width} height={c.height} /> : <div className="retro-clock-missing" />}
       <div className="retro-clock-screen" style={screen}>
         {r.done ? (
           <span className="retro-clock-merry">
-            Merry Christmas,
+            {GREETING}
             <br />
             my love.
           </span>
@@ -94,10 +94,10 @@ export function ClockZoom({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener('keydown', key)
   }, [onClose])
   return (
-    <motion.div className="clock-zoom" role="dialog" aria-label="Countdown to Christmas" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="clock-zoom" role="dialog" aria-label="Countdown to your presents" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <motion.div className="clock-zoom-screen" role="timer" aria-live="off" aria-label={label(r)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 28 }}>
         {r.done ? (
-          <span className="clock-zoom-merry">Merry Christmas, my love.</span>
+          <span className="clock-zoom-merry">{GREETING} my love.</span>
         ) : (
           <>
             <div className="clock-zoom-row">
@@ -113,7 +113,7 @@ export function ClockZoom({ onClose }: { onClose: () => void }) {
                 </span>
               ))}
             </div>
-            <span className="clock-zoom-until">until Christmas</span>
+            <span className="clock-zoom-until">{UNTIL}</span>
           </>
         )}
         <button type="button" className="clock-zoom-close" onClick={onClose} aria-label="Put the clock back">

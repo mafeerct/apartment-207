@@ -222,7 +222,15 @@ await expectRows('Sam can see the photo they put in', TWO, `select * from storag
 await expectRows('Alex cannot peek at the photo before Christmas', ONE, `select * from storage.objects where bucket_id = 'present-photos'`, 0)
 await expectRefused('Alex cannot upload into Sam’s present folder', ONE, `insert into storage.objects (bucket_id, name) values ('present-photos', 'two/present-2.jpg')`)
 
-console.log('\nPresents under the tree (Christmas morning)')
+console.log('\nPresents under the tree (the moment you picked)')
+{
+  // the couple's own day, time and timezone: closed one minute before it, open one minute after
+  const at = (minutes) => `create or replace function public.christmas_has_come() returns boolean language sql stable set search_path = '' as $$ select now() >= (timestamp '${new Date(Date.now() + minutes * 60_000 + 9 * 3600_000).toISOString().slice(0, 19).replace('T', ' ')}' at time zone 'Asia/Tokyo') $$`
+  await db.exec(at(1))
+  await expectRows('one minute before, Alex cannot open anything', ONE, `select * from public.presents where from_person = 'two'`, 0)
+  await db.exec(at(-1))
+  await expectRows('one minute after, Alex can', ONE, `select * from public.presents where from_person = 'two'`, 2)
+}
 await db.exec(`create or replace function public.christmas_has_come() returns boolean language sql stable set search_path = '' as $$ select true $$`)
 await expectRows('Alex can open their presents on Christmas', ONE, 'select link, note from public.presents', 2)
 await expectRows('Alex can see the photo on Christmas', ONE, `select * from storage.objects where bucket_id = 'present-photos'`, 1)

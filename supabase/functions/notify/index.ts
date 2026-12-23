@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
       const msg =
         body.kind === 'note'
           ? { title: `${me.name} left you a post-it 📌`, body: 'Come read it on the board above the fireplace.' }
-          : { title: `${me.name} left a present for you 🎁`, body: 'It’s under the tree. No peeking before Christmas!' }
+          : { title: `${me.name} left a present for you 🎁`, body: 'It’s under the tree. No peeking!' }
       return reply(await sendOnce(`${body.kind}:${data.id}`, other.person, { ...msg, tag: body.kind }))
     }
     if (body.kind === 'wish') {
@@ -138,8 +138,8 @@ async function christmas() {
   const { data: rows } = await sb.from('members').select('person')
   let sent = 0
   for (const r of rows ?? []) {
-    const res = await sendOnce(`christmas:${new Date().getUTCFullYear()}:${r.person}`, r.person, {
-      title: 'Merry Christmas! 🎄',
+    const res = await sendOnce(`christmas:2026:${r.person}`, r.person, {
+      title: 'It’s present time! 🎁',
       body: 'Your presents can be opened now. Come home!',
       tag: 'christmas',
     })

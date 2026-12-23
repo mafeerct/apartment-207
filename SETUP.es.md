@@ -42,10 +42,11 @@ insert into public.members (user_id, person, display_name)
 select id, 'two', 'SEGUNDO NOMBRE' from auth.users where email = 'segunda.persona@ejemplo.com';
 ```
 
-4. *Opcional*: los regalos se abren a medianoche de Navidad en Nueva York. Para usar tu zona horaria, busca
-   `America/New_York` en el texto (Ctrl/Cmd + F) y cámbialo por la tuya, por ejemplo `America/Mexico_City`,
-   `Europe/Madrid`, `America/Bogota`, `America/Argentina/Buenos_Aires`
-   ([lista completa](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), columna "TZ identifier").
+4. *Opcional*: los regalos se abren a medianoche de Navidad en Nueva York. Para escoger su propio día y hora (¡una en
+   la que los dos estén despiertos!), busca `timestamp '2026-12-25 00:00:00' at time zone 'America/New_York'` en el
+   texto (Ctrl/Cmd + F) y cambia la fecha, la hora (de 24 horas) y la zona horaria, por ejemplo
+   `timestamp '2026-12-25 14:00:00' at time zone 'America/Mexico_City'`
+   ([lista de zonas](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), columna "TZ identifier").
 5. Da clic en **Run**, una sola vez. Debe salir **Success. No rows returned**.
 6. Revisa que funcionó: en un **New query**, corre `select person, display_name from public.members;`. Deben salir **2 filas**.
    (Acuérdate de quién es `one` y quién es `two`: usarás el mismo orden para los nombres en el paso 3.)
@@ -68,7 +69,7 @@ Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. C
 
 ## 3. Ponlo en internet (5 min)
 
-1. Abre [esta página de Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) y elige **Continue with GitHub**.
+1. Abre [esta página de Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_OPENS_AT%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDefaults=%7B%22VITE_OPENS_AT%22%3A%222026-12-25%2000%3A00%22%7D&envDescription=Your+two+names%2C+when+presents+open%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy) y elige **Continue with GitHub**.
    Vercel hace tu propia copia del código en GitHub (si no tienes cuenta, te pide crearla).
    Si te manda un código de 6 dígitos por email o te sugiere la verificación en dos pasos, es normal: escribe el código (o elige **Skip Setup** y luego **Remind Me in 1 Day**) y sigue.
 2. En **Vercel Team**, elige tu cuenta **personal** (dice **Hobby**), no una del trabajo, y da clic en **Create**.
@@ -79,6 +80,7 @@ Barra izquierda → **Project Settings** (engrane) → **API** / **API Keys**. C
 | `VITE_NAME_ONE` | el primer nombre (la misma persona que `one` arriba) |
 | `VITE_NAME_TWO` | el segundo nombre |
 | `VITE_TIMEZONE` | la misma zona horaria del paso 2, por ejemplo `America/Mexico_City` (Nueva York es `America/New_York`) |
+| `VITE_OPENS_AT` | el mismo día y hora del paso 2, por ejemplo `2026-12-25 14:00` |
 | `VITE_SUPABASE_URL` | tu Project URL |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | tu publishable key |
 
@@ -123,7 +125,7 @@ La música nunca suena sola, y cada quien escucha en su propio dispositivo (no e
 ## 6. Notificaciones en el celular (opcional, 5 min)
 
 Un avisito cuando la otra persona te deja un post-it, un regalo (sin decir qué es), un deseo en su carta
-o una canción nueva, y uno a la medianoche de Navidad.
+o una canción nueva, y uno cuando ya se pueden abrir los regalos.
 
 1. En GitHub, abre tu copia → **supabase/functions/notify/index.ts** → da clic en el botón **Copy raw file**
    (dos cuadritos, arriba a la derecha del archivo).
@@ -132,7 +134,7 @@ o una canción nueva, y uno a la medianoche de Navidad.
 4. Abajo, en **Function name**: `notify` → **Deploy function**.
 5. Cuando se abra, ve a la pestaña **Settings**, **apaga** "Verify JWT with legacy secret" → **Save changes**.
    (La función revisa sola quién la llama.)
-6. *(Aviso de Navidad)* En GitHub abre **supabase/christmas-timer.sql**, cópialo, pégalo en
+6. *(Aviso de "ya se pueden abrir los regalos")* En GitHub abre **supabase/christmas-timer.sql**, cópialo, pégalo en
    Supabase → **SQL Editor** → **New query**, cambia `YOUR-PROJECT-REF` por las letras de tu dirección de
    Supabase (`supabase.com/dashboard/project/`**estas-letras**) y da clic en **Run**.
 
@@ -155,3 +157,17 @@ Mándale en privado: la dirección del sitio, su email y su contraseña. Toca la
 - **¿Olvidaste una contraseña?** Supabase → Authentication → Users → la persona → **⋯** → resetea o pon una nueva.
 - **Planes gratis**: Supabase pausa los proyectos después de una semana sin visitas; solo abre el sitio (o da clic en **Restore** en Supabase).
 - **La próxima Navidad**: por ahora las fechas son de 2026. Viene una actualización.
+
+### Cambiar cuándo se abren los regalos
+
+Son dos lugares, con el mismo día, hora y zona horaria en los dos:
+1. Supabase → **SQL Editor** → **New query** → pega esto con tu día, hora (de 24 horas) y zona horaria → **Run**:
+
+```sql
+create or replace function public.christmas_has_come()
+returns boolean language sql stable set search_path = ''
+as $$ select now() >= (timestamp '2026-12-25 14:00:00' at time zone 'America/Mexico_City') $$;
+```
+
+2. Vercel → **Settings** → **Environment Variables** → cambia `VITE_OPENS_AT` (por ejemplo `2026-12-25 14:00`) y `VITE_TIMEZONE`,
+   y luego **Deployments** → ⋯ → **Redeploy**. Este es el reloj de la cuenta regresiva; el primero es el candado de verdad.

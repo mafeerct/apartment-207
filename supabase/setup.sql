@@ -2,10 +2,8 @@
 -- Apartment 222: the whole database setup, in one go.
 -- Supabase → SQL Editor → New query → paste ALL of this file → Run. Run it once.
 --
--- Before you run it, ONE thing to change: search for  America/New_York  (it appears once,
--- in christmas_has_come below) and replace it with your timezone if you want, e.g.
--- 'Europe/Paris', 'Europe/London', 'America/Mexico_City', 'America/Los_Angeles'.
--- That's the moment presents can be opened: midnight on Christmas there.
+-- Presents open at midnight on 25 December 2026 in New York, unless you pick another moment. The setup page
+-- does it for you; by hand, change the date, the time and the timezone in christmas_has_come() below.
 -- ============================================================================
 
 
@@ -274,16 +272,16 @@ grant insert (photo_path) on public.love_notes to authenticated;
 -- ─── Presents under the tree ─────────────────────────────────────────
 -- Each present is something one of you really sent the other: a link, a photo and/or a note.
 -- Both of you can see THAT a present is there and who it's from (presents_under_tree()),
--- but only the sender can see what's inside until Christmas morning
--- (25 Dec 2026, 00:00 in New York = 05:00 UTC).
+-- but only the sender can see what's inside until the day and time you two picked
+-- (christmas_has_come(); by default 25 Dec 2026, 00:00 in New York).
 create or replace function public.christmas_has_come()
 returns boolean
 language sql
 stable
 set search_path = ''
 as $$
-  -- presents open at midnight on Christmas in YOUR timezone: change 'America/New_York' below
-  -- to yours (e.g. 'Europe/Paris', 'America/Mexico_City') and set the same VITE_TIMEZONE in Vercel
+  -- the day, time (24 h) and timezone when presents open. Use the same ones in Vercel:
+  -- VITE_OPENS_AT and VITE_TIMEZONE (e.g. 'Europe/Paris', 'America/Mexico_City')
   select now() >= (timestamp '2026-12-25 00:00:00' at time zone 'America/New_York')
 $$;
 revoke all on function public.christmas_has_come() from public;

@@ -7,7 +7,7 @@ free accounts so only you two have the key.
 
 **→ [try the demo](https://apartment-207.vercel.app)** · **[step-by-step setup](https://apartment-207.vercel.app/setup)**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_OPENS_AT%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDefaults=%7B%22VITE_OPENS_AT%22%3A%222026-12-25%2000%3A00%22%7D&envDescription=Your+two+names%2C+when+presents+open%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
 
 <img src="docs/apartment.gif" alt="the pixel living room: a christmas tree with letters hanging on it, snow falling outside the window, a fire, and a ginger cat sitting by the presents" width="360" />
 
@@ -19,7 +19,7 @@ and you're in your living room with a: xmas tree, fire, snow outside, your lette
 branches. There's a board for you to leave each other post-its, you can make a playlist on Spotify, add
 songs to it and listen from your record player, and put a real present under the tree (a link, a photo,
 a little note). You can both see the presents sitting there with your names on them, but nobody can open
-anything until midnight on Christmas. Then you open them together, wherever you both are!
+anything until the day and time you two pick. Then you open them together, wherever you both are!
 
 This is a first version, it's a little test for this season. After the holidays the apartment might
 grow (we'll see 🤞)
@@ -33,15 +33,16 @@ If you make one, I'd love to see it. Send me all your feedback on Instagram:
    It writes everything for you, and has a message you can paste in Claude Code if you want it to go through the steps with you.
 2. **Create a free Supabase project**, make your two accounts, and paste the one text the page gives you.
 3. **Put it online**: the page opens Vercel with almost everything filled in, you only paste your publishable key.
-   (Or use this button and fill in the 5 values yourself:)
+   (Or use this button and fill in the 6 values yourself:)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDescription=Your+two+names%2C+your+timezone%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmafeerct%2Fapartment-207&project-name=our-apartment&repository-name=our-apartment&env=VITE_NAME_ONE%2CVITE_NAME_TWO%2CVITE_TIMEZONE%2CVITE_OPENS_AT%2CVITE_SUPABASE_URL%2CVITE_SUPABASE_PUBLISHABLE_KEY&envDefaults=%7B%22VITE_OPENS_AT%22%3A%222026-12-25%2000%3A00%22%7D&envDescription=Your+two+names%2C+when+presents+open%2C+and+the+two+values+you+copied+from+Supabase.+The+setup+page+shows+each+one+ready+to+copy.&envLink=https%3A%2F%2Fapartment-207.vercel.app%2Fsetup%23deploy)
 
 | Value Vercel asks for | What to put |
 |---|---|
 | `VITE_NAME_ONE` | Your name, as it should appear on your letter and presents |
 | `VITE_NAME_TWO` | The other person's name |
-| `VITE_TIMEZONE` | Where Christmas midnight counts, e.g. `Europe/Paris` or `America/Mexico_City` (the setup page picks yours) |
+| `VITE_TIMEZONE` | Your timezone, e.g. `Europe/Paris` or `America/Mexico_City` (the setup page picks yours) |
+| `VITE_OPENS_AT` | The day and time presents open, in that timezone, e.g. `2026-12-25 20:00` (24-hour clock) |
 | `VITE_SUPABASE_URL` | Your Supabase Project URL, like `https://abcdefgh.supabase.co` |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | Your Supabase **publishable** key (starts with `sb_publishable_`). Never the secret one |
 
@@ -52,16 +53,16 @@ Prefer a written guide? [English](SETUP.md) · [En español](SETUP.es.md)
 - 🐈 **The cat** walks in with you, naps by the tree, dances now and then, hops onto the windowsill to
   watch pigeons, and comes to say hello when the other person arrives. Tap the floor and she walks there.
 - 🎁 **Real presents.** Put a link, a photo and/or a note in the other person's stocking. They see a wrapped
-  present with your name on it right away, but they can only open it at **midnight on Christmas**.
+  present with your name on it right away, but they can only open it at **the day and time you two pick**.
   This is enforced by the database, not by hiding buttons: nobody can peek, not even with developer tools.
 - ✉️ **Letters to Santa** hanging on the tree: your wishlist (with links, sizes, colours, photos)
   and your own signature. Each of you edits only your own; both can read both.
 - 📌 **A post-it board** above the fireplace for little notes and polaroids. A "new" pin shows up when the other person sticks one.
-- 🕰️ **A countdown** to Christmas on a retro clock, the same moment for both of you whatever your timezones.
+- 🕰️ **A countdown** to your presents on a retro clock, the same moment for both of you whatever your timezones.
 - 🎶 **Your shared Spotify playlist** on the record player (optional, needs Spotify Premium), with a "new" tag
   when the other person adds a song.
 - 🏠 **"… is home"**: see when the other person is in the apartment right now.
-- 🔔 **Phone notifications** when something new is waiting at home (never what's inside), and at midnight on Christmas.
+- 🔔 **Phone notifications** when something new is waiting at home (never what's inside), and when the presents can be opened.
 - 🖼️ **Your photo:** tap the empty frame on the wall to hang one of you two, plus a little portrait of each of you.
 - Works on phones (swipe around the room) and computers. Sound is off until you turn it on.
 

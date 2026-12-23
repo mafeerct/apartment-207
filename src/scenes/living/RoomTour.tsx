@@ -6,6 +6,7 @@
  *
  * <TourSpot> lives inside the room (it pans with the camera); <TourCard> is fixed on the screen.
  */
+import { OPENS_LABEL } from '../../lib/time'
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useCamera } from '../../components/ExploreStage'
@@ -62,7 +63,7 @@ export function useTourSteps(me: Person | null): TourStep[] {
       {
         box: pad(PRESENTS_AREA, 10),
         title: 'Under the tree',
-        text: `Presents from ${other} show up here. Nobody can open anything until midnight on Christmas.`,
+        text: `Presents from ${other} show up here. Nobody can open anything until ${OPENS_LABEL}.`,
       },
       {
         box: pad({ left: e.left, top: e.top - 8, width: 88 * e.scale, height: 72 * e.scale }, 16),

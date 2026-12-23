@@ -194,7 +194,7 @@ export function createDemoRepository(): HomeRepository {
       notify()
     },
     async takeBackPresent(me, id) {
-      if (clockNow() >= CHRISTMAS_TARGET_MS) throw new Error('Christmas is here: it can be opened now.')
+      if (clockNow() >= CHRISTMAS_TARGET_MS) throw new Error('It’s time: it can be opened now.')
       const s = read()
       s.presents = (s.presents ?? []).filter((p) => !(p.id === id && p.from === me))
       write(s)

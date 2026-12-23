@@ -9,7 +9,7 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useHome } from '../../data/HomeData'
 import { GIFT_ARTS, PEOPLE, type GiftArt, type Present } from '../../data/types'
-import { CHRISTMAS_TARGET_MS, clockNow } from '../../lib/time'
+import { CHRISTMAS_TARGET_MS, GREETING, OPENS_LABEL, clockNow } from '../../lib/time'
 import { Gift } from './Presents'
 
 function useChristmas() {
@@ -92,7 +92,7 @@ export function PresentPanel({ present, onClose }: { present: Present; onClose: 
         <>
           <p className="avatar-title">Your present for {PEOPLE[present.to].name}</p>
           <p className="avatar-text">
-            {christmas ? `${PEOPLE[present.to].name} can open it now.` : `${PEOPLE[present.to].name} sees it’s from you, and can open it on Christmas morning.`}
+            {christmas ? `${PEOPLE[present.to].name} can open it now.` : `${PEOPLE[present.to].name} sees it’s from you, and can open it on ${OPENS_LABEL}.`}
           </p>
           {present.inside && <Inside inside={present.inside} />}
           {error && <p className="postit-error">{error}</p>}
@@ -105,14 +105,14 @@ export function PresentPanel({ present, onClose }: { present: Present; onClose: 
       ) : present.inside ? (
         <>
           <p className="avatar-title">From {PEOPLE[present.from].name}</p>
-          <p className="avatar-text">Sent on {sent}. Merry Christmas!</p>
+          <p className="avatar-text">Sent on {sent}. {GREETING.replace(',', '!')}</p>
           <Inside inside={present.inside} />
         </>
       ) : (
         <>
           <p className="avatar-title">From {PEOPLE[present.from].name}</p>
           <p className="avatar-text">
-            {PEOPLE[present.from].name} sent you this on {sent}. It opens on Christmas morning. No peeking!
+            {PEOPLE[present.from].name} sent you this on {sent}. It opens on {OPENS_LABEL}. No peeking!
           </p>
         </>
       )}
@@ -156,7 +156,7 @@ export function SendPresentPanel({ onClose }: { onClose: () => void }) {
     <Card label={`Wrap a present for ${other}`} onClose={onClose}>
       <p className="avatar-title">A present for {other}</p>
       <p className="avatar-text">
-        Share your present, whatever it is! {other} will see it’s from you and can open it on Christmas morning.
+        Share your present, whatever it is! {other} will see it’s from you and can open it on {OPENS_LABEL}.
       </p>
       <div className="present-wraps" role="radiogroup" aria-label="Wrapping">
         {GIFT_ARTS.map((a) => (
@@ -171,7 +171,7 @@ export function SendPresentPanel({ onClose }: { onClose: () => void }) {
       </label>
       <label className="present-field">
         <span>note</span>
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={600} placeholder={`something for ${other} to read on Christmas`} />
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={600} placeholder={`something for ${other} to read when it opens`} />
       </label>
       {preview && (
         <span className="postit-preview">

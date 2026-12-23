@@ -1,13 +1,15 @@
 /**
  * /setup — the guided, step-by-step way to make your own apartment, for people who don't code.
  *
- * Nothing typed here leaves the browser: the names, emails and timezone only fill in the SQL and the
+ * Nothing typed here leaves the browser: the names, emails and opening time only fill in the SQL and the
  * values to copy. It is a page of instructions; the apartment itself (and its security) is untouched.
  * The setup SQL is bundled from supabase/setup.sql at build time, so it always matches this version.
  */
 import { useMemo, useState, type ReactNode } from 'react'
 import setupSqlRaw from '../../supabase/setup.sql?raw'
-import { buildSetupSql } from './setupSql'
+import { zonedTimeToUtc } from '../lib/time'
+import { buildSetupSql, opensText } from './setupSql'
+import { claudeMessage } from './claudeMessage'
 import './setup.css'
 
 const REPO = 'https://github.com/mafeerct/apartment-207'
@@ -15,7 +17,7 @@ const SETUP_PAGE = 'https://apartment-207.vercel.app/setup'
 const SB = 'https://supabase.com/dashboard/project/_' // "_" = Supabase opens it in your project
 
 /** Vercel's "copy this project" page, with everything that isn't a key already filled in. */
-function deployUrl(values: Record<string, string>) {
+function deployUrl(values: Record<string, string>, note = 'Paste your publishable key from Supabase in the last box. The guide shows where it is.') {
   const filled = Object.fromEntries(Object.entries(values).filter(([, v]) => v))
   return (
     'https://vercel.com/new/clone?' +
@@ -23,9 +25,9 @@ function deployUrl(values: Record<string, string>) {
       'repository-url': REPO,
       'project-name': 'our-apartment',
       'repository-name': 'our-apartment',
-      env: 'VITE_NAME_ONE,VITE_NAME_TWO,VITE_TIMEZONE,VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY',
+      env: 'VITE_NAME_ONE,VITE_NAME_TWO,VITE_TIMEZONE,VITE_OPENS_AT,VITE_SUPABASE_URL,VITE_SUPABASE_PUBLISHABLE_KEY',
       envDefaults: JSON.stringify(filled),
-      envDescription: 'Paste your publishable key from Supabase in the last box. The guide shows where it is.',
+      envDescription: note,
       envLink: `${SETUP_PAGE}#deploy`,
     }).toString()
   )
@@ -48,22 +50,6 @@ function allTimezones(): string[] {
   }
 }
 
-/** What to tell Claude Code. Passwords and the secret key stay with the person, always. */
-function claudeMessage(h: { nameOne: string; emailOne: string; nameTwo: string; emailTwo: string; tz: string }) {
-  const who = (name: string, email: string, fallback: string) => [name.trim() || fallback, email.trim() && `(${email.trim()})`].filter(Boolean).join(' ')
-  return `help me make my own Apartment 207, a tiny christmas website for me and my person. i don't code.
-
-the project: ${REPO}
-the instructions: SETUP.md in that project
-person one: ${who(h.nameOne, h.emailOne, '[my name and email]')}
-person two: ${who(h.nameTwo, h.emailTwo, '[their name and email]')}
-our timezone: ${h.tz}
-
-read the instructions first, then take me through them one step at a time. tell me exactly what to click, write anything i have to paste with our names already in it, and wait until i say it worked before the next step.
-
-i'll make the accounts and type the passwords myself. never ask me for a password or for supabase's secret / service_role key, and only use free plans.`
-}
-
 /** The form, the message for Claude Code, the six steps and the extras. */
 export function GuideSteps() {
   const [nameOne, setNameOne] = useState('')
@@ -71,6 +57,10 @@ export function GuideSteps() {
   const [nameTwo, setNameTwo] = useState('')
   const [emailTwo, setEmailTwo] = useState('')
   const [tz, setTz] = useState(guessTimezone)
+  const [theirTz, setTheirTz] = useState(guessTimezone)
+  const [opensInput, setOpensAt] = useState('2026-12-25T00:00')
+  const opensOk = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(opensInput)
+  const opensAt = opensOk ? opensInput.slice(0, 16) : '2026-12-25T00:00'
   const [dashUrl, setDashUrl] = useState('')
   const zones = useMemo(allTimezones, [])
 
@@ -79,15 +69,23 @@ export function GuideSteps() {
   const ready = !!nameOne.trim() && !!nameTwo.trim() && emailOk(emailOne) && emailOk(emailTwo)
   const sameEmail = ready && emailOne.trim().toLowerCase() === emailTwo.trim().toLowerCase()
 
-  const home = { nameOne, emailOne, nameTwo, emailTwo, tz }
-  const setupSql = useMemo(() => buildSetupSql(setupSqlRaw, { nameOne, emailOne, nameTwo, emailTwo, tz }), [nameOne, emailOne, nameTwo, emailTwo, tz])
-  const canCopy = ready && !sameEmail
+  const home = { nameOne, emailOne, nameTwo, emailTwo, tz, opensAt }
+  const setupSql = useMemo(() => buildSetupSql(setupSqlRaw, { nameOne, emailOne, nameTwo, emailTwo, tz, opensAt }), [nameOne, emailOne, nameTwo, emailTwo, tz, opensAt])
+  const canCopy = ready && !sameEmail && opensOk
+  const opens = opensText(home)
 
   // the project address from the browser bar → https://<ref>.supabase.co
   const ref = dashUrl.match(/supabase\.com\/dashboard\/project\/([a-z0-9]{10,})/i)?.[1] ?? dashUrl.match(/https?:\/\/([a-z0-9]{10,})\.supabase\.co/i)?.[1]
   const projectUrl = ref ? `https://${ref}.supabase.co` : ''
 
-  const vercel = deployUrl({ VITE_NAME_ONE: nameOne.trim(), VITE_NAME_TWO: nameTwo.trim(), VITE_TIMEZONE: tz, VITE_SUPABASE_URL: projectUrl })
+  const vercel = deployUrl({ VITE_NAME_ONE: nameOne.trim(), VITE_NAME_TWO: nameTwo.trim(), VITE_TIMEZONE: tz, VITE_OPENS_AT: opens, VITE_SUPABASE_URL: projectUrl })
+
+  // the same link for Claude Code, which swaps in the project and the (public) publishable key
+  const claudeVercel = deployUrl(
+    { VITE_NAME_ONE: nameOne.trim(), VITE_NAME_TWO: nameTwo.trim(), VITE_TIMEZONE: tz, VITE_OPENS_AT: opens, VITE_SUPABASE_URL: 'https://PROJECT_REF.supabase.co', VITE_SUPABASE_PUBLISHABLE_KEY: 'PUBLISHABLE_KEY' },
+    'Everything should be filled in already. Just click Deploy.',
+  )
+  const forClaude = claudeMessage(home, { repo: REPO, page: SETUP_PAGE, vercel: claudeVercel })
 
   return (
     <>
@@ -99,22 +97,43 @@ export function GuideSteps() {
           <Field label="your email" value={emailOne} onChange={setEmailOne} placeholder="you@email.com" type="email" bad={!!emailOne && !emailOk(emailOne)} />
           <Field label="their name" value={nameTwo} onChange={setNameTwo} placeholder="their name" />
           <Field label="their email" value={emailTwo} onChange={setEmailTwo} placeholder="them@email.com" type="email" bad={!!emailTwo && !emailOk(emailTwo)} />
-          <label className="setup-field">
-            <span>christmas opens at midnight in</span>
-            <select value={tz} onChange={(e) => setTz(e.target.value)}>
-              {zones.map((z) => (
-                <option key={z}>{z}</option>
-              ))}
-            </select>
+        </div>
+        <h3 className="setup-h3">when do the presents open?</h3>
+        <p>pick a moment when you’re both awake, so you can open them together. nobody can peek before that.</p>
+        <div className="setup-grid">
+          <Zone label="where you are" value={tz} onChange={setTz} zones={zones} />
+          <Zone label="where they are" value={theirTz} onChange={setTheirTz} zones={zones} />
+          <label className={`setup-field${opensOk ? '' : ' is-bad'}`}>
+            <span>day and time (yours)</span>
+            <input type="datetime-local" value={opensInput} min="2026-12-01T00:00" max="2027-01-31T23:59" onChange={(e) => setOpensAt(e.target.value)} />
           </label>
         </div>
+        {opensOk ? (
+          <p className="setup-ok" aria-live="polite">
+            {nameOne.trim() || 'you'}: {momentIn(opensAt, tz, tz)}
+            <br />
+            {nameTwo.trim() || 'them'}: {momentIn(opensAt, tz, theirTz)}
+          </p>
+        ) : (
+          <p className="setup-warn">pick a day and a time.</p>
+        )}
         {sameEmail && <p className="setup-warn">the two emails are the same, each of you needs your own.</p>}
       </section>
 
       <section className="setup-step" aria-labelledby="claude">
         <h2 id="claude">do it with claude code</h2>
-        <p>paste this in claude code and it goes through the whole thing with you, one step at a time. or skip it and follow the 6 steps yourself.</p>
-        <CopyBlock label="message for claude" text={claudeMessage(home)} wrap />
+        <p>
+          paste this in claude code and it does the boring parts for you. you only answer it 3 times. if it asks for permission to download a file,
+          copy it or open a link, say yes. or skip it and follow the 6 steps yourself.
+        </p>
+        {!canCopy && <p className="setup-warn">fill in both names and emails at the top first, they go in here.</p>}
+        <CopyBlock
+          label="message for claude"
+          text={forClaude}
+          disabled={!canCopy}
+          preview={canCopy ? `help me put my own Apartment 207 online…\n\n1. my database and our two accounts\n2. build it and lock it\n3. put it online and move in\n\nfor ${nameOne.trim()} and ${nameTwo.trim()}, the button copies all of it` : 'waiting for your names and emails'}
+          wrap
+        />
       </section>
 
       <Step n={1} id="project" title="create your private database" time="5 min">
@@ -167,7 +186,7 @@ export function GuideSteps() {
           label="your apartment"
           text={setupSql}
           disabled={!canCopy}
-          preview={canCopy ? `-- for ${nameOne.trim()} and ${nameTwo.trim()}\n-- christmas opens at midnight in ${tz}\n-- ${setupSql.split('\n').length} lines, the button copies all of it` : '-- waiting for your names and emails'}
+          preview={canCopy ? `-- for ${nameOne.trim()} and ${nameTwo.trim()}\n-- presents open ${opens}, ${tz} time\n-- ${setupSql.split('\n').length} lines, the button copies all of it` : '-- waiting for your names and emails'}
         />
         <Go href={`${SB}/sql/new`}>open the SQL Editor</Go>
         <Mock url="supabase.com/dashboard/project/…/sql/new" title="SQL Editor">
@@ -233,6 +252,7 @@ export function GuideSteps() {
           <MockRow label="VITE_NAME_ONE" value={nameOne.trim() || 'your name'} />
           <MockRow label="VITE_NAME_TWO" value={nameTwo.trim() || 'their name'} />
           <MockRow label="VITE_TIMEZONE" value={tz} />
+          <MockRow label="VITE_OPENS_AT" value={opens} />
           <MockRow label="VITE_SUPABASE_URL" value={projectUrl || 'https://….supabase.co'} />
           <MockRow label="VITE_SUPABASE_PUBLISHABLE_KEY" value="paste it here" target />
           <MockButton>Deploy</MockButton>
@@ -244,6 +264,7 @@ export function GuideSteps() {
               <EnvRow k="VITE_NAME_ONE" v={nameOne.trim()} hint="your name" />
               <EnvRow k="VITE_NAME_TWO" v={nameTwo.trim()} hint="their name" />
               <EnvRow k="VITE_TIMEZONE" v={tz} hint="your timezone" />
+              <EnvRow k="VITE_OPENS_AT" v={opens} hint="when presents open" />
               <EnvRow k="VITE_SUPABASE_URL" v={projectUrl} hint="shows up when you paste the address above" />
               <EnvRow k="VITE_SUPABASE_PUBLISHABLE_KEY" v="" hint="the publishable key you copied" />
             </tbody>
@@ -282,6 +303,12 @@ export function GuideSteps() {
             (5 min)
           </li>
           <li>
+            <a href={`${REPO}/blob/main/SETUP.md#change-when-the-presents-open`} target="_blank" rel="noreferrer">
+              change when the presents open
+            </a>{' '}
+            (2 min)
+          </li>
+          <li>
             this same guide in writing:{' '}
             <a href={`${REPO}/blob/main/SETUP.md`} target="_blank" rel="noreferrer">
               english
@@ -295,6 +322,27 @@ export function GuideSteps() {
         <p className="setup-note">the little screens on this page are drawings, the real ones may look a bit different.</p>
       </section>
     </>
+  )
+}
+
+/** the moment picked in `tz`, as the clock on the wall reads it in `there` */
+function momentIn(opensAt: string, tz: string, there: string) {
+  const [y, mo, d, h, mi] = opensAt.split(/[-T:]/).map(Number)
+  const when = new Date(zonedTimeToUtc(y, mo, d, h, mi, 0, tz))
+  const day = when.toLocaleDateString('en-US', { timeZone: there, weekday: 'long', month: 'long', day: 'numeric' })
+  return `${day}, ${when.toLocaleTimeString('en-US', { timeZone: there, hour: 'numeric', minute: '2-digit' })}`.toLowerCase()
+}
+
+function Zone({ label, value, onChange, zones }: { label: string; value: string; onChange: (v: string) => void; zones: string[] }) {
+  return (
+    <label className="setup-field">
+      <span>{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        {(zones.includes(value) ? zones : [value, ...zones]).map((z) => (
+          <option key={z}>{z}</option>
+        ))}
+      </select>
+    </label>
   )
 }
 
